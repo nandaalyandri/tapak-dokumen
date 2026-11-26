@@ -1,0 +1,32 @@
+{
+  "name": "tapak-dokumen",
+  "version": "1.0.0",
+  "description": "Tapak Dokumen – pembaca PDF, Word, Excel, PowerPoint offline",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "serve": "npx http-server www -p 8080 -c-1"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/share": "^8.0.3",
+    "docx-preview": "^0.4.1",
+    "jszip": "^3.10.1",
+    "pdfjs-dist": "^4.10.38",
+    "pptx-preview": "^1.0.7",
+    "word-extractor": "^1.0.4",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2",
+    "events": "^3.3.0",
+    "process": "^0.11.10",
+    "util": "^0.12.5"
+  }
+}

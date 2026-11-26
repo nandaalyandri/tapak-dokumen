@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#184232">
+<!-- Privasi: aplikasi tidak boleh menghubungi server mana pun; semua dibaca dari berkas lokal -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Tapak Dokumen</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Beranda -->
+<section id="home">
+  <header class="bar home-bar">
+    <img src="icons/icon-192.png" alt="" class="logo">
+    <h1>Tapak Dokumen</h1>
+    <button class="ib" id="btnAbout" aria-label="Tentang"><span class="ic" data-ic="info"></span></button>
+  </header>
+  <main class="home-main">
+    <button class="open-card" id="btnOpen">
+      <span class="oc-ic"><span class="ic" data-ic="folder"></span></span>
+      <span class="oc-t"><b>Buka dokumen</b><small>PDF · Word · Excel · PowerPoint</small></span>
+    </button>
+    <input type="file" id="filePick" hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.xlsm,.ods,.csv,.ppt,.pptx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/csv,text/plain">
+    <div class="recent-head">
+      <h2>Terakhir dibuka</h2>
+      <div class="filters" id="typeFilter">
+        <button data-t="" class="on">Semua</button><button data-t="pdf">PDF</button><button data-t="word">Word</button><button data-t="excel">Excel</button><button data-t="ppt">PPT</button>
+      </div>
+      <label class="search-recent"><span class="ic" data-ic="search"></span><input id="recentQ" type="search" placeholder="Cari nama berkas" autocomplete="off"></label>
+    </div>
+    <ul id="recent" class="recent"></ul>
+    <div id="emptyRecent" class="empty" hidden>
+      <span class="ic big" data-ic="doc"></span>
+      <p><b>Belum ada dokumen.</b><br>Ketuk <i>Buka dokumen</i>, atau buka lampiran dari WhatsApp, Gmail, atau File Manager lalu pilih <b>Tapak Dokumen</b>.</p>
+    </div>
+  </main>
+</section>
+
+<!-- Penampil -->
+<section id="viewer" hidden>
+  <header class="bar view-bar" id="vBar">
+    <button class="ib" id="vBack" aria-label="Kembali"><span class="ic" data-ic="back"></span></button>
+    <div class="v-title"><b id="vName"></b><small id="vSub"></small></div>
+    <button class="ib" id="vFind" aria-label="Cari"><span class="ic" data-ic="search"></span></button>
+    <button class="ib" id="vMore" aria-label="Menu"><span class="ic" data-ic="more"></span></button>
+  </header>
+  <header class="bar find-bar" id="fBar" hidden>
+    <button class="ib" id="fClose" aria-label="Tutup pencarian"><span class="ic" data-ic="back"></span></button>
+    <input id="fQ" type="search" placeholder="Cari di dokumen" autocomplete="off" enterkeyhint="search">
+    <span id="fCount" class="f-count"></span>
+    <button class="ib" id="fPrev" aria-label="Sebelumnya"><span class="ic" data-ic="up"></span></button>
+    <button class="ib" id="fNext" aria-label="Berikutnya"><span class="ic" data-ic="down"></span></button>
+  </header>
+  <div id="vBody" class="v-body"></div>
+  <div id="vFoot" class="v-foot" hidden></div>
+  <button id="pageBadge" class="page-badge" hidden></button>
+</section>
+
+<div id="scrim" hidden></div>
+<div id="sheet" class="sheet" hidden><div class="sheet-h"><b id="sheetT"></b><button class="ib" id="sheetX" aria-label="Tutup"><span class="ic" data-ic="close"></span></button></div><div id="sheetB" class="sheet-b"></div></div>
+<div id="toast" hidden></div>
+<div id="busy" hidden><div class="spin"></div><span id="busyT">Membuka…</span></div>
+
+<script src="native.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

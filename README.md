@@ -1,0 +1,26 @@
+# Tapak Dokumen
+
+Pembaca dokumen Android yang ringan, gratis, tanpa iklan, dan sepenuhnya offline.
+
+- **PDF**: tampilan tajam, cari teks + sorotan, pilih/salin teks, daftar isi, ke halaman, kata sandi, zoom cubit, mode malam
+- **Word**: `.docx` (tata letak, tabel, gambar), `.doc` lama (teks), `.rtf` (teks)
+- **Excel**: `.xlsx`, `.xls`, `.ods`, `.csv` — lembar kerja, sel gabungan, cari di semua lembar, angka format Indonesia
+- **PowerPoint**: `.pptx` (semua slide), `.ppt` lama belum didukung
+- **Teks**: `.txt`, `.json`, `.xml`, `.log`
+- Daftar "Terakhir dibuka" (salinan disimpan di HP, maks. 60 berkas / 600 MB), posisi baca diingat
+- Buka langsung dari WhatsApp/Gmail/File Manager ("Buka dengan" dan "Bagikan ke")
+- Privasi: CSP mengunci WebView agar tidak menghubungi server mana pun; data tidak dicadangkan ke cloud
+
+## Struktur
+- `www/` aplikasi web (index.html, app.js, native.js, style.css), `www/vendor/` dibuat oleh `npm run vendor`
+- `src/doc-entry.js` pembaca `.doc` (word-extractor) yang dibundel esbuild
+- `android/` proyek Capacitor 8; plugin `DocFilePlugin` (berkas dari aplikasi lain)
+- `scripts/icons.py` ikon & splash, `scripts/vendor.mjs` salin pustaka + halaman lisensi
+- `play-store/` teks listing dan aset
+
+## Build
+CI (`.github/workflows/build-android.yml`) jalan setiap push ke `main`. Kode versi = nomor run.
+Tanpa rahasia keystore, AAB dibuat tanpa tanda tangan lalu ditandatangani terpisah dengan `jarsigner`.
+
+Lokal: `npm ci && npm run vendor && npx cap sync android && cd android && ./gradlew bundleRelease`.
+Uji di browser: `npx http-server www`.

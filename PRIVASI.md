@@ -1,0 +1,38 @@
+# Kebijakan Privasi Tapak Dokumen
+
+Berlaku sejak 26 November 2026. Pengembang: RectiPDF.
+
+
+## Ringkasnya
+
+Tapak Dokumen **tidak mengumpulkan, mengirim, atau membagikan data apa pun**. Aplikasi ini bekerja sepenuhnya offline dan dikunci agar tidak menghubungi server mana pun, sehingga dokumen dan data Anda tidak keluar dari HP. Tidak ada iklan, analitik, atau akun.
+
+
+## Dokumen yang Anda buka
+
+Dokumen yang Anda buka (PDF, Word, Excel, PowerPoint, teks) dibaca langsung di HP. Agar bisa dibuka lagi dari daftar "Terakhir dibuka", salinan dokumen disimpan di penyimpanan internal aplikasi di HP Anda. Salinan ini tidak ikut dicadangkan ke cloud. Salinan ini dapat Anda hapus kapan saja melalui menu berkas ("Hapus dari daftar"), atau seluruhnya dengan menghapus data aplikasi atau mencopot aplikasi. Berkas asli Anda tidak diubah atau dihapus.
+
+
+## Izin
+
+Tapak Dokumen tidak meminta izin lokasi, kamera, mikrofon, kontak, atau penyimpanan. (Izin teknis "akses jaringan" bawaan kerangka aplikasi tetap tercantum, tetapi tidak dipakai.) Akses ke dokumen hanya terjadi saat Anda memilih berkas atau membukanya dari aplikasi lain.
+
+
+## Berbagi
+
+Saat Anda menekan "Bagikan", dokumen diteruskan ke aplikasi yang Anda pilih sendiri (misalnya WhatsApp). Pengolahan selanjutnya mengikuti kebijakan aplikasi tersebut.
+
+
+## Anak-anak
+
+Aplikasi ini tidak ditujukan khusus untuk anak dan tidak mengumpulkan data dari siapa pun.
+
+
+## Perubahan
+
+Jika kebijakan ini berubah, versi terbaru dimuat di halaman ini dan di dalam aplikasi.
+
+
+## Kontak
+
+Pertanyaan tentang privasi dapat dikirim melalui alamat email pengembang yang tercantum di halaman Google Play Tapak Dokumen.

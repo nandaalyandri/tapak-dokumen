@@ -1,0 +1,9 @@
+{
+  "appId": "com.rectipdf.dokumen",
+  "appName": "Tapak Dokumen",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#184232"
+  }
+}

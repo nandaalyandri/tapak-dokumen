@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tapak Dokumen</string>
+    <string name="title_activity_main">Tapak Dokumen</string>
+    <string name="package_name">com.rectipdf.dokumen</string>
+    <string name="custom_url_scheme">com.rectipdf.dokumen</string>
+</resources>
