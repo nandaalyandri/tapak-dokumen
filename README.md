@@ -11,6 +11,11 @@ Pembaca dokumen Android yang ringan, gratis, tanpa iklan, dan sepenuhnya offline
   baris judul tetap terlihat (otomatis, bisa diubah per lembar)
 - **PowerPoint**: `.pptx` (semua slide), `.ppt` lama belum didukung
 - **Teks**: `.txt`, `.json`, `.xml`, `.log`
+- **Pindai** (`www/tools.js`): kamera (@capacitor/camera) atau galeri → deteksi tepi kertas (Otsu + wilayah terang terbesar,
+  sudut bisa digeser) → homografi → filter (hilangkan bayangan; Dokumen/Abu-abu/Hitam-putih) → PDF (pdf-lib)
+- **Alat PDF** (`www/tools.js`, pdf-lib + pdf.js): gabung, atur halaman (ambil/hapus/putar/urutkan), kecilkan (render ulang
+  JPEG 150/110/80 dpi), tanda tangan gambar (disimpan di localStorage, bukan TTE), nomor halaman, gambar → PDF.
+  Penempatan memperhitungkan /Rotate halaman (`visToPdf`). Hasil selalu PDF baru; berkas asli tidak diubah.
 - Daftar "Terakhir dibuka" (salinan disimpan di HP, maks. 60 berkas / 600 MB), posisi baca diingat
 - Buka langsung dari WhatsApp/Gmail/File Manager ("Buka dengan" dan "Bagikan ke")
 - Privasi: CSP mengunci WebView agar tidak menghubungi server mana pun; data tidak dicadangkan ke cloud

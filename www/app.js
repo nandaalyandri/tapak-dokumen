@@ -25,6 +25,18 @@
     bookmark: '<path d="M6 4h12v17l-6-4-6 4z"/>',
     text: '<path d="M4 6h16M4 10h16M4 14h12M4 18h9"/>',
     freeze: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+    image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/>',
+    merge: '<path d="M6 4v5a4 4 0 0 0 4 4h8M6 20v-5a4 4 0 0 1 4-4M15 9l3 4-3 4"/>',
+    pages: '<rect x="4" y="3" width="7" height="9" rx="1"/><rect x="13" y="3" width="7" height="9" rx="1"/><rect x="4" y="14" width="7" height="7" rx="1"/><rect x="13" y="14" width="7" height="7" rx="1"/>',
+    compress: '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+    sign: '<path d="M3 17c3-1 4-8 7-8s1 7 4 7 3-4 4-4 1 3 3 3M3 21h18"/>',
+    numbers: '<path d="M4 6h2v6M4 12h4M14 6h4l-4 6h4M4 18h16"/>',
+    rotate: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    check: '<path d="m5 12 5 5 9-10"/>',
+    left: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>',
     lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
   const paintIcons = root => (root || document).querySelectorAll('.ic[data-ic]').forEach(el => { if (!el.firstChild && IC[el.dataset.ic]) el.innerHTML = '<svg viewBox="0 0 24 24">' + IC[el.dataset.ic] + '</svg>'; });
@@ -212,11 +224,16 @@
   function closeViewer(silent) {
     if (cur) { savePos(); if (cur.viewer && cur.viewer.destroy) cur.viewer.destroy(); }
     cur = null; closeFind(); vBody.innerHTML = '';
-    if (!silent) { $('#viewer').hidden = true; $('#home').hidden = false; renderRecent(); }
+    if (!silent) { $('#viewer').hidden = true; if (!(window.Tools && Tools.open())) $('#home').hidden = false; renderRecent(); }
   }
   $('#vBack').onclick = () => history.back();
-  window.addEventListener('popstate', () => { if (!closeSheet() && !closeFind() && cur) closeViewer(); else if (cur && (!history.state || history.state.v !== 1)) history.pushState({ v: 1 }, ''); });
-  Native.onBack(() => { if (closeSheet() || closeFind()) return; if (cur) { closeViewer(); return; } Native.exitApp(); });
+  window.addEventListener('popstate', () => {
+    if (closeSheet()) { if (cur || (window.Tools && Tools.open())) history.pushState({ v: 1 }, ''); return; }
+    if (closeFind()) { history.pushState({ v: 1 }, ''); return; }
+    if (cur) { closeViewer(); if (window.Tools && Tools.open()) history.pushState({ v: 1 }, ''); return; }
+    if (window.Tools && Tools.back()) { if (Tools.open()) history.pushState({ v: 1 }, ''); }
+  });
+  Native.onBack(() => { if (closeSheet() || closeFind()) return; if (cur) { closeViewer(); return; } if (window.Tools && Tools.back()) return; Native.exitApp(); });
   Native.onPause(savePos);
 
   // Lencana halaman
@@ -252,6 +269,12 @@
       else if (key === 'info') openSheet('Info dokumen', '<div class="kv"><span>Nama</span><b>' + escH(m.name) + '</b><span>Jenis</span><b>' + escH((m.ext || '?').toUpperCase()) + '</b><span>Ukuran</span><b>' + fmtSize(m.size) + '</b>' + (v.pages ? '<span>Jumlah ' + escH(v.unit || 'halaman') + '</span><b>' + v.pages + '</b>' : '') + (v.info || []).map(([a, c]) => '<span>' + escH(a) + '</span><b>' + escH(c) + '</b>').join('') + '<span>Ditambahkan</span><b>' + new Date(m.added).toLocaleString('id-ID') + '</b></div>');
     };
   };
+  function pdfToolsForCurrent() {
+    if (!cur || !window.Tools) return; const m = cur.meta;
+    const items = [['sign', 'sign', 'Tanda tangan'], ['numbers', 'numbers', 'Nomor halaman'], ['pages', 'pages', 'Atur halaman (ambil, hapus, putar, urutkan)'], ['compress', 'compress', 'Kecilkan ukuran'], ['merge', 'merge', 'Gabung dengan PDF lain']];
+    const b = openSheet('Alat PDF', items.map(([k, i, t]) => '<button class="menu-i" data-k="' + k + '"><span class="ic" data-ic="' + i + '"></span><span>' + escH(t) + '</span></button>').join(''));
+    b.onclick = e => { const k = (e.target.closest('[data-k]') || {}).dataset; if (!k) return; closeSheet(); const key = k.k; closeViewer(); Tools.forCurrent(key, m); };
+  }
   function showToc(v) {
     const b = openSheet('Daftar isi', '<div class="toc">' + v.toc.map((t, i) => '<a href="#" data-i="' + i + '" style="padding-left:' + (4 + t.level * 16) + 'px">' + escH(t.title) + '</a>').join('') + '</div>');
     b.onclick = e => { const a = e.target.closest('[data-i]'); if (!a) return; e.preventDefault(); closeSheet(); v.gotoToc(v.toc[+a.dataset.i]); };
@@ -599,7 +622,8 @@
         return [
           ['reflow', 'text', reflowOn ? 'Tampilan halaman (asli)' : 'Mode baca teks', () => setReflow(!reflowOn), reflowOn ? '' : 'Teks mengikuti lebar layar, huruf bisa diperbesar'],
           ['bm', 'bookmark', bm ? 'Hapus penanda halaman ini' : 'Tandai halaman ini', toggleBookmark],
-          ['marks', 'list', 'Penanda & stabilo' + (marks.pages.length + marks.hl.length ? ' (' + (marks.pages.length + marks.hl.length) + ')' : ''), marksSheet]
+          ['marks', 'list', 'Penanda & stabilo' + (marks.pages.length + marks.hl.length ? ' (' + (marks.pages.length + marks.hl.length) + ')' : ''), marksSheet],
+          ['ptools', 'tools', 'Alat PDF untuk dokumen ini', pdfToolsForCurrent, 'Tanda tangan, nomor halaman, atur halaman, kecilkan, gabung']
         ];
       }
     });
@@ -821,5 +845,7 @@
   // seret-lepas di browser
   document.addEventListener('dragover', e => e.preventDefault());
   document.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) addAndOpen(f); });
+  // Dipakai tools.js (Pindai & Alat PDF)
+  window.BP = { $, escH, toast, busy, openSheet, closeSheet, ask, loadScript, loadPdfjs, allMeta, getMeta, getBlob, addAndOpen, fmtSize, paintIcons, IC, renderRecent, get cur() { return cur; } };
   if (location.hostname === 'localhost' && !Native.isNative) window.__TD = { addAndOpen, openDoc, allMeta, get cur() { return cur; } };
 })();

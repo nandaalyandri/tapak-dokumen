@@ -15,7 +15,12 @@ Dokumen yang Anda buka (PDF, Word, Excel, PowerPoint, teks) dibaca langsung di H
 
 ## Izin
 
-BacaPDF tidak meminta izin lokasi, kamera, mikrofon, kontak, atau penyimpanan. (Izin teknis "akses jaringan" bawaan kerangka aplikasi tetap tercantum, tetapi tidak dipakai.) Akses ke dokumen hanya terjadi saat Anda memilih berkas atau membukanya dari aplikasi lain.
+BacaPDF tidak meminta izin lokasi, mikrofon, kontak, atau penyimpanan. Izin kamera hanya untuk fitur Pindai. (Izin teknis "akses jaringan" bawaan kerangka aplikasi tetap tercantum, tetapi tidak dipakai.) Akses ke dokumen hanya terjadi saat Anda memilih berkas atau membukanya dari aplikasi lain.
+
+
+## Kamera (Pindai dokumen)
+
+Izin kamera hanya diminta saat Anda mengetuk **Kamera** di fitur Pindai. Foto diolah menjadi PDF di HP dan tidak dikirim ke mana pun. Tanda tangan yang Anda buat di fitur Tanda tangan juga hanya disimpan di HP.
 
 
 ## Berbagi

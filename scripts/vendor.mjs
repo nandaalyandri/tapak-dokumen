@@ -10,14 +10,15 @@ copy('pdfjs-dist/legacy/build/pdf.worker.min.mjs', 'pdf.worker.min.mjs');
 copy('pdfjs-dist/cmaps', 'cmaps');
 copy('pdfjs-dist/standard_fonts', 'standard_fonts');
 copy('jszip/dist/jszip.min.js', 'jszip.min.js');
+copy('pdf-lib/dist/pdf-lib.min.js', 'pdf-lib.min.js');
 copy('docx-preview/dist/docx-preview.min.js', 'docx-preview.min.js');
 copy('xlsx/dist/xlsx.full.min.js', 'xlsx.full.min.js');
 copy('pptx-preview/dist/pptx-preview.umd.js', 'pptx-preview.umd.js');
 // .doc (Word 97-2003): word-extractor dibundel untuk browser
 execSync('npx esbuild src/doc-entry.js --bundle --minify --format=iife --platform=browser --alias:fs=./src/empty.js --alias:stream=readable-stream --inject:src/proc-shim.js --define:global=window --outfile=' + out + 'doctext.js', { stdio: 'inherit' });
 
-const libs = ['pdfjs-dist', 'jszip', 'docx-preview', 'xlsx', 'pptx-preview', 'word-extractor', 'buffer', 'readable-stream', 'process',
-  '@capacitor/core', '@capacitor/android', '@capacitor/app', '@capacitor/filesystem', '@capacitor/share'];
+const libs = ['pdfjs-dist', 'pdf-lib', 'jszip', 'docx-preview', 'xlsx', 'pptx-preview', 'word-extractor', 'buffer', 'readable-stream', 'process',
+  '@capacitor/core', '@capacitor/android', '@capacitor/app', '@capacitor/filesystem', '@capacitor/share', '@capacitor/camera'];
 const esc = s => s.replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
 let html = '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lisensi sumber terbuka – BacaPDF</title>' +
   '<style>body{font:15px/1.5 system-ui,sans-serif;margin:0;padding:16px;color:#1b1b1b;background:#fff}h1{font-size:20px}h2{font-size:16px;margin:24px 0 4px}pre{white-space:pre-wrap;font-size:12px;background:#f4f4f2;padding:10px;border-radius:8px}</style></head><body>' +

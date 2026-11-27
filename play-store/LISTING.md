@@ -3,7 +3,7 @@
 **Nama aplikasi (≤30):** BacaPDF: PDF, Word, Excel, PPT
 
 **Deskripsi singkat (≤80):**
-Baca PDF, Word, Excel & PowerPoint offline. Cari teks cepat. Ringan, tanpa iklan.
+Baca, pindai & olah PDF, Word, Excel, PPT. Offline, ringan, tanpa iklan.
 
 **Deskripsi lengkap:**
 BacaPDF adalah pembaca dokumen yang ringan untuk membuka lampiran kerja sehari-hari: surat, SK, laporan, tabel, dan bahan paparan. Gratis, tanpa iklan, dan bekerja sepenuhnya offline.
@@ -29,6 +29,18 @@ BacaPDF adalah pembaca dokumen yang ringan untuk membuka lampiran kerja sehari-h
 📽️ PowerPoint
 • PPTX, semua slide dalam satu gulungan
 
+📷 Pindai dokumen
+• Foto kertas, tepi dikenali otomatis dan diluruskan
+• Filter Dokumen, Abu-abu, Hitam-putih; bayangan dihilangkan
+• Beberapa halaman sekaligus, simpan jadi PDF
+
+🧰 Alat PDF
+• Gabung beberapa PDF jadi satu
+• Ambil, hapus, putar, dan urutkan halaman
+• Kecilkan ukuran PDF untuk unggahan
+• Bubuhkan tanda tangan (gambar) dan nomor halaman
+• Gambar dari galeri jadi PDF
+
 ⚡ Praktis
 • Buka langsung lampiran dari WhatsApp, Gmail, atau File Manager lewat "Buka dengan"
 • Daftar dokumen terakhir dibuka, lengkap dengan posisi baca terakhir
@@ -37,7 +49,7 @@ BacaPDF adalah pembaca dokumen yang ringan untuk membuka lampiran kerja sehari-h
 
 🔒 Privasi
 • Tidak ada akun, iklan, atau analitik
-• Dokumen hanya dibaca di HP Anda dan tidak dikirim ke server mana pun
+• Dokumen dibaca dan diolah di HP Anda, tidak dikirim ke server mana pun
 • Salinan dokumen tidak ikut dicadangkan ke cloud
 
 Catatan: format PowerPoint lama (.ppt) belum didukung; simpan ulang sebagai .pptx atau PDF.
@@ -46,7 +58,7 @@ Catatan: format PowerPoint lama (.ppt) belum didukung; simpan ulang sebagai .ppt
 **Kebijakan privasi:** https://github.com/nandaalyandri/tapak-dokumen/blob/main/PRIVASI.md
 
 ## Keamanan Data (Data safety)
-- Mengumpulkan data: **Tidak**
+- Mengumpulkan data: **Tidak** (izin kamera hanya untuk memindai; foto diolah di HP)
 - Membagikan data: **Tidak**
 - Data dienkripsi saat transit: tidak berlaku (tidak ada pengiriman data)
 - Permintaan penghapusan data: tidak berlaku (data hanya di perangkat; hapus lewat menu atau hapus data aplikasi)

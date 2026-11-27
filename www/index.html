@@ -23,6 +23,12 @@
       <span class="oc-ic"><span class="ic" data-ic="folder"></span></span>
       <span class="oc-t"><b>Buka dokumen</b><small>PDF · Word · Excel · PowerPoint</small></span>
     </button>
+    <div class="tool-row">
+      <button class="tool-card" id="btnScan"><span class="tc-ic"><span class="ic" data-ic="camera"></span></span><span><b>Pindai</b><small>Foto dokumen jadi PDF</small></span></button>
+      <button class="tool-card" id="btnTools"><span class="tc-ic"><span class="ic" data-ic="tools"></span></span><span><b>Alat PDF</b><small>Gabung, kompres, tanda tangan…</small></span></button>
+    </div>
+    <input type="file" id="imgPick" hidden multiple accept="image/*">
+    <input type="file" id="pdfPick" hidden multiple accept=".pdf,application/pdf">
     <input type="file" id="filePick" hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.xlsm,.ods,.csv,.ppt,.pptx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/csv,text/plain">
     <div class="recent-head">
       <h2>Terakhir dibuka</h2>
@@ -59,6 +65,13 @@
   <button id="pageBadge" class="page-badge" hidden></button>
 </section>
 
+<!-- Layar alat (Pindai, Alat PDF) -->
+<section id="tool" hidden>
+  <header class="bar view-bar"><button class="ib" id="tBack" aria-label="Kembali"><span class="ic" data-ic="back"></span></button><div class="v-title"><b id="tTitle"></b><small id="tSub"></small></div><span id="tRight"></span></header>
+  <div id="tBody" class="t-body"></div>
+  <div id="tFoot" class="t-foot" hidden></div>
+</section>
+
 <div id="scrim" hidden></div>
 <div id="sheet" class="sheet" hidden><div class="sheet-h"><b id="sheetT"></b><button class="ib" id="sheetX" aria-label="Tutup"><span class="ic" data-ic="close"></span></button></div><div id="sheetB" class="sheet-b"></div></div>
 <div id="toast" hidden></div>
@@ -66,5 +79,6 @@
 
 <script src="native.js"></script>
 <script src="app.js"></script>
+<script src="tools.js"></script>
 </body>
 </html>
