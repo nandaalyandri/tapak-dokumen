@@ -33,9 +33,9 @@ Uji di browser: `npx http-server www`.
   dan sel tabel bergaris (Ringkasan, Keterangan) semuanya rata tengah, padahal aslinya rata kiri. Juga baris tabel terlihat
   rapat (jarak antarbaris & padding sel kecil). Judul dokumen memang rata tengah (benar).
   Contoh dari pengguna: Verifikasi_PT_AGUNG_SULTRA_LESTARI-2.docx (tabel w:jc=center, sel tanpa jc). Di Chromium desktop
-  tampil BENAR (rata kiri); perlu dicek apakah di HP pengguna berkas ini juga rata tengah (dugaan: beda WebView atau beda
-  versi pembuat dokumen untuk berkas BUMI CARBON).
-- (27 Nov 2026) KEPUTUSAN: ganti nama menjadi **BacaPDF** (judul Play: "BacaPDF: PDF, Word, Excel, PPT"); belum diunggah ke
+  tampil BENAR (rata kiri), dan pengguna MENGONFIRMASI di HP juga rapi. Jadi rata tengah pada berkas BUMI CARBON berasal
+  dari pengaturan berkas itu sendiri, bukan bug aplikasi. Tidak perlu perbaikan kecuali ada contoh lain.
+- (27 Nov 2026) KEPUTUSAN: ganti nama menjadi **BacaPDF** (judul Play "BacaPDF: PDF, Word, Excel, PPT" DISETUJUI); belum diunggah ke
   Play Console, jadi ID aplikasi ikut diganti ke `com.rectipdf.bacapdf`. Ikon baru: 4 usulan (A halaman PDF + kaca pembesar,
   B kipas 4 format, C huruf "b" halaman, D buku terbuka + PDF). DIPILIH: A (hanya label PDF, tanpa W/X/P).
 - Disetujui (kenyamanan membaca): mode baca teks PDF (reflow), penanda halaman & stabilo PDF, baris judul Excel tetap terlihat.
