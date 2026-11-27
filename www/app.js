@@ -611,9 +611,22 @@
     return v;
   }
 
+  /* Gambar EMF/WMF (format Windows, mis. peta yang ditempel dari GIS) tidak bisa ditampilkan WebView:
+     ubah dulu menjadi PNG di dalam berkas sebelum dirender. */
+  async function fixOfficeImages(blob, dir) {
+    await loadScript('vendor/jszip.min.js');
+    const zip = await JSZip.loadAsync(blob);
+    if (!Object.keys(zip.files).some(n => n.startsWith(dir) && /\.(emf|wmf)$/i.test(n))) return blob;
+    busy(true, 'Menyiapkan gambar…');
+    await loadScript('emf.js');
+    await EmfImg.convertZip(zip, dir);
+    return zip.generateAsync({ type: 'blob', compression: 'STORE' });
+  }
+
   /* ---------- Word (.docx) ---------- */
   async function DocxViewer(body, blob) {
     await loadScript('vendor/jszip.min.js'); await loadScript('vendor/docx-preview.min.js');
+    try { blob = await fixOfficeImages(blob, 'word/media/'); } catch (e) { console.warn('gambar', e); }
     const host = document.createElement('div'); host.className = 'dom-doc'; body.appendChild(host);
     const style = document.createElement('div'); body.appendChild(style);
     await docx.renderAsync(blob, host, style, { className: 'docx', inWrapper: true, ignoreWidth: false, ignoreHeight: false, breakPages: true, ignoreLastRenderedPageBreak: false, experimental: true, useBase64URL: true, renderHeaders: true, renderFooters: true, renderFootnotes: true, renderEndnotes: true });
@@ -669,6 +682,7 @@
     const W = Math.min(1100, Math.max(280, body.clientWidth - 16));
     const lib = window.pptxPreview || window['pptx-preview'];
     const pv = lib.init(host, { width: W, height: Math.round(W * 9 / 16), mode: 'list' });
+    try { blob = await fixOfficeImages(blob, 'ppt/media/'); } catch (e) { console.warn('gambar', e); }
     await pv.preview(await blob.arrayBuffer());
     const slides = () => host.querySelectorAll('.pptx-preview-slide-wrapper');
     const N = pv.slideCount || slides().length;

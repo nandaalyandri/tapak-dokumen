@@ -6,7 +6,7 @@ Pembaca dokumen Android yang ringan, gratis, tanpa iklan, dan sepenuhnya offline
 
 - **PDF**: tampilan tajam, cari teks + sorotan, pilih/salin teks, daftar isi, ke halaman, kata sandi, zoom cubit, mode malam,
   mode baca teks (reflow), penanda halaman, stabilo (disimpan di `meta.marks`, PDF asli tidak diubah)
-- **Word**: `.docx` (tata letak, tabel, gambar), `.doc` lama (teks), `.rtf` (teks)
+- **Word**: `.docx` (tata letak, tabel, gambar; gambar EMF/WMF diubah ke PNG oleh `www/emf.js`), `.doc` lama (teks), `.rtf` (teks)
 - **Excel**: `.xlsx`, `.xls`, `.ods`, `.csv` — lembar kerja, sel gabungan, cari di semua lembar, angka format Indonesia,
   baris judul tetap terlihat (otomatis, bisa diubah per lembar)
 - **PowerPoint**: `.pptx` (semua slide), `.ppt` lama belum didukung
@@ -41,7 +41,7 @@ Uji di browser: `npx http-server www`.
   RALAT (berkas BUMI CARBON diterima): ini BUG docx-preview. Word menyimpan posisi baris tabel `<w:trPr><w:jc w:val="center"/>`
   (posisi baris di halaman), tetapi docx-preview menerjemahkannya menjadi `text-align:center` pada <tr> sehingga semua teks
   sel ikut rata tengah. Perbaikan: abaikan text-align pada <tr> (CSS `section.docx tr{text-align:start!important}`);
-  paragraf yang memang rata tengah tetap benar karena perataannya ada di <p>.
+  paragraf yang memang rata tengah tetap benar karena perataannya ada di <p>. SUDAH DIPERBAIKI di 1.0.3.
 - (27 Nov 2026) KEPUTUSAN: ganti nama menjadi **BacaPDF** (judul Play "BacaPDF: PDF, Word, Excel, PPT" DISETUJUI); belum diunggah ke
   Play Console, jadi ID aplikasi ikut diganti ke `com.rectipdf.bacapdf`. Ikon baru: 4 usulan (A halaman PDF + kaca pembesar,
   B kipas 4 format, C huruf "b" halaman, D buku terbuka + PDF). DIPILIH: A (hanya label PDF, tanpa W/X/P).
@@ -53,7 +53,7 @@ Uji di browser: `npx http-server www`.
   bertipe Bitmap tanpa kompresi (1192x842, 32bpp BGRA, stride positif). Browser/WebView tidak bisa menampilkan EMF.
   Perbaikan: sebelum docx-preview, ubah media .emf/.wmf di zip: (a) EMF+ bitmap mentah → PNG lewat canvas, (b) EMF+ bitmap
   terkompresi → ambil PNG/JPEG langsung, (c) EMR_STRETCHDIBITS/EMR_BITBLT (DIB) → PNG, (d) selain itu tampilkan kotak
-  "format gambar EMF/WMF belum didukung". Sudah dibuktikan ekstraksi (a) menghasilkan peta yang benar.
+  "format gambar EMF/WMF belum didukung". SUDAH DIPERBAIKI di 1.0.3 (`www/emf.js`, juga untuk PPTX).
   Dugaan: format gambar yang tidak didukung WebView (EMF/WMF/TIFF), gambar tertaut (r:link/URL luar, terblokir CSP & offline),
   atau SVG tanpa cadangan PNG. Perlu berkas contoh. Rencana: deteksi format, ubah EMF/WMF → tampilkan pesan "format gambar
   belum didukung" + tombol buka di aplikasi lain; dukung SVG/PNG cadangan.

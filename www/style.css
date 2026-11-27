@@ -161,3 +161,7 @@ table.xl td.hl.cur { background: #ffc38f !important; outline: 2px solid var(--ac
 /* Excel: baris judul tetap terlihat */
 table.xl tbody tr.frz > td, table.xl tbody tr.frz > th { position: sticky; top: calc(var(--hh, 25px) - 2px); z-index: 2; background: #f1f6f2; font-weight: 600; box-shadow: 0 1px 0 #c9d2cc, 0 -3px 0 #eef0ed; }
 table.xl tbody tr.frz > th { z-index: 4; left: 0; }
+
+/* Word: posisi baris tabel (w:trPr/w:jc) bukan perataan teks. docx-preview menuliskannya sebagai text-align pada <tr>,
+   sehingga semua sel ikut rata tengah. Perataan paragraf yang sebenarnya ada di <p> dan tetap berlaku. */
+section.docx tr { text-align: start !important; }
