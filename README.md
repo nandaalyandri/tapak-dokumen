@@ -37,8 +37,11 @@ Uji di browser: `npx http-server www`.
   dan sel tabel bergaris (Ringkasan, Keterangan) semuanya rata tengah, padahal aslinya rata kiri. Juga baris tabel terlihat
   rapat (jarak antarbaris & padding sel kecil). Judul dokumen memang rata tengah (benar).
   Contoh dari pengguna: Verifikasi_PT_AGUNG_SULTRA_LESTARI-2.docx (tabel w:jc=center, sel tanpa jc). Di Chromium desktop
-  tampil BENAR (rata kiri), dan pengguna MENGONFIRMASI di HP juga rapi. Jadi rata tengah pada berkas BUMI CARBON berasal
-  dari pengaturan berkas itu sendiri, bukan bug aplikasi. Tidak perlu perbaikan kecuali ada contoh lain.
+  tampil BENAR (rata kiri), dan pengguna mengonfirmasi di HP juga rapi.
+  RALAT (berkas BUMI CARBON diterima): ini BUG docx-preview. Word menyimpan posisi baris tabel `<w:trPr><w:jc w:val="center"/>`
+  (posisi baris di halaman), tetapi docx-preview menerjemahkannya menjadi `text-align:center` pada <tr> sehingga semua teks
+  sel ikut rata tengah. Perbaikan: abaikan text-align pada <tr> (CSS `section.docx tr{text-align:start!important}`);
+  paragraf yang memang rata tengah tetap benar karena perataannya ada di <p>.
 - (27 Nov 2026) KEPUTUSAN: ganti nama menjadi **BacaPDF** (judul Play "BacaPDF: PDF, Word, Excel, PPT" DISETUJUI); belum diunggah ke
   Play Console, jadi ID aplikasi ikut diganti ke `com.rectipdf.bacapdf`. Ikon baru: 4 usulan (A halaman PDF + kaca pembesar,
   B kipas 4 format, C huruf "b" halaman, D buku terbuka + PDF). DIPILIH: A (hanya label PDF, tanpa W/X/P).
@@ -46,6 +49,11 @@ Uji di browser: `npx http-server www`.
 - Usulan lain (belum diputuskan): .doc lebih rapi (paragraf & tabel), cari di semua dokumen, buka isi ZIP, ubah ke PDF,
   ajakan jadi pembuka bawaan, ajakan ulasan, tautan GeoPDF → TapakPDF.
 - (27 Nov 2026) Word: gambar lampiran (di akhir dokumen Verifikasi BUMI CARBON, 2,3 MB) tampil sebagai ikon gambar rusak.
+  PENYEBAB (dari berkas): gambar peta disimpan sebagai EMF (image1.emf, 6,2 MB) berisi rekaman EMF+ EmfPlusObject Image
+  bertipe Bitmap tanpa kompresi (1192x842, 32bpp BGRA, stride positif). Browser/WebView tidak bisa menampilkan EMF.
+  Perbaikan: sebelum docx-preview, ubah media .emf/.wmf di zip: (a) EMF+ bitmap mentah → PNG lewat canvas, (b) EMF+ bitmap
+  terkompresi → ambil PNG/JPEG langsung, (c) EMR_STRETCHDIBITS/EMR_BITBLT (DIB) → PNG, (d) selain itu tampilkan kotak
+  "format gambar EMF/WMF belum didukung". Sudah dibuktikan ekstraksi (a) menghasilkan peta yang benar.
   Dugaan: format gambar yang tidak didukung WebView (EMF/WMF/TIFF), gambar tertaut (r:link/URL luar, terblokir CSP & offline),
   atau SVG tanpa cadangan PNG. Perlu berkas contoh. Rencana: deteksi format, ubah EMF/WMF → tampilkan pesan "format gambar
   belum didukung" + tombol buka di aplikasi lain; dukung SVG/PNG cadangan.
