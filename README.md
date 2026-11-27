@@ -45,3 +45,7 @@ Uji di browser: `npx http-server www`.
 - Disetujui (kenyamanan membaca): mode baca teks PDF (reflow), penanda halaman & stabilo PDF, baris judul Excel tetap terlihat.
 - Usulan lain (belum diputuskan): .doc lebih rapi (paragraf & tabel), cari di semua dokumen, buka isi ZIP, ubah ke PDF,
   ajakan jadi pembuka bawaan, ajakan ulasan, tautan GeoPDF → TapakPDF.
+- (27 Nov 2026) Word: gambar lampiran (di akhir dokumen Verifikasi BUMI CARBON, 2,3 MB) tampil sebagai ikon gambar rusak.
+  Dugaan: format gambar yang tidak didukung WebView (EMF/WMF/TIFF), gambar tertaut (r:link/URL luar, terblokir CSP & offline),
+  atau SVG tanpa cadangan PNG. Perlu berkas contoh. Rencana: deteksi format, ubah EMF/WMF → tampilkan pesan "format gambar
+  belum didukung" + tombol buka di aplikasi lain; dukung SVG/PNG cadangan.
