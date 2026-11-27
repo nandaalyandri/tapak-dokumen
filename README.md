@@ -32,3 +32,9 @@ Uji di browser: `npx http-server www`.
   Tangkapan layar pengguna (dokumen verifikasi PBPH .docx): kolom label & nilai pada tabel tanpa garis (Nama Perusahaan : ...)
   dan sel tabel bergaris (Ringkasan, Keterangan) semuanya rata tengah, padahal aslinya rata kiri. Juga baris tabel terlihat
   rapat (jarak antarbaris & padding sel kecil). Judul dokumen memang rata tengah (benar).
+- (27 Nov 2026) KEPUTUSAN: ganti nama menjadi **BacaPDF** (judul Play: "BacaPDF: PDF, Word, Excel, PPT"); belum diunggah ke
+  Play Console, jadi ID aplikasi ikut diganti ke `com.rectipdf.bacapdf`. Ikon baru: 4 usulan (A halaman PDF + kaca pembesar,
+  B kipas 4 format, C huruf "b" halaman, D buku terbuka + PDF), menunggu pilihan pengguna.
+- Disetujui (kenyamanan membaca): mode baca teks PDF (reflow), penanda halaman & stabilo PDF, baris judul Excel tetap terlihat.
+- Usulan lain (belum diputuskan): .doc lebih rapi (paragraf & tabel), cari di semua dokumen, buka isi ZIP, ubah ke PDF,
+  ajakan jadi pembuka bawaan, ajakan ulasan, tautan GeoPDF → TapakPDF.
