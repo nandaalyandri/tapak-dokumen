@@ -24,3 +24,8 @@ Tanpa rahasia keystore, AAB dibuat tanpa tanda tangan lalu ditandatangani terpis
 
 Lokal: `npm ci && npm run vendor && npx cap sync android && cd android && ./gradlew bundleRelease`.
 Uji di browser: `npx http-server www`.
+
+## Masukan yang belum dikerjakan
+- (27 Nov 2026) Word: saat membuka dokumen (kemungkinan .docx), isi sel tabel menjadi rata tengah semua; seharusnya
+  mengikuti perataan asli (kiri/kanan/tengah per paragraf). Periksa CSS docx-preview (perataan tabel `jc=center`
+  kemungkinan menurun ke isi sel) dan uji dengan dokumen asli dari pengguna.
