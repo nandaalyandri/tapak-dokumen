@@ -21,7 +21,7 @@
 #-renamesourcefileattribute SourceFile
 
 # Plugin Capacitor milik aplikasi (dipanggil lewat refleksi)
--keep class com.rectipdf.dokumen.** { *; }
+-keep class com.rectipdf.bacapdf.** { *; }
 -keep class com.getcapacitor.** { *; }
 -keepattributes *Annotation*
 -keepattributes Signature,InnerClasses,EnclosingMethod

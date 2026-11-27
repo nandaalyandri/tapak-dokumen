@@ -1,4 +1,4 @@
-/* Tapak Dokumen — pembaca PDF, Word, Excel, PowerPoint offline.
+/* BacaPDF — pembaca PDF, Word, Excel, PowerPoint offline.
    Semua dokumen dibaca dan disimpan di HP; tidak ada yang dikirim ke internet. */
 (function () {
   'use strict';
@@ -22,6 +22,9 @@
     list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
     hash: '<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',
     zoom: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M8 11h6M11 8v6"/>',
+    bookmark: '<path d="M6 4h12v17l-6-4-6 4z"/>',
+    text: '<path d="M4 6h16M4 10h16M4 14h12M4 18h9"/>',
+    freeze: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>',
     lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
   const paintIcons = root => (root || document).querySelectorAll('.ic[data-ic]').forEach(el => { if (!el.firstChild && IC[el.dataset.ic]) el.innerHTML = '<svg viewBox="0 0 24 24">' + IC[el.dataset.ic] + '</svg>'; });
@@ -66,7 +69,7 @@
   let dbP = null;
   function db() {
     return dbP || (dbP = new Promise((res, rej) => {
-      const q = indexedDB.open('tapak-dokumen', 1);
+      const q = indexedDB.open('bacapdf', 1);
       q.onupgradeneeded = () => { const d = q.result; d.createObjectStore('meta', { keyPath: 'id' }); d.createObjectStore('blob'); };
       q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
     }));
@@ -128,7 +131,7 @@
   $('#typeFilter').onclick = e => { const b = e.target.closest('button'); if (!b) return; typeF = b.dataset.t; $('#typeFilter').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderRecent(); };
   async function fileMenu(id) {
     const m = await getMeta(id); if (!m) return;
-    const b = openSheet(m.name, '<button class="menu-i" id="fmOpen"><span class="ic" data-ic="doc"></span><span>Buka</span></button><button class="menu-i" id="fmShare"><span class="ic" data-ic="share"></span><span>Bagikan</span></button><button class="menu-i" id="fmDel"><span class="ic" data-ic="trash"></span><span>Hapus dari daftar<small>Hanya salinan di Tapak Dokumen; berkas asli tidak terhapus</small></span></button>');
+    const b = openSheet(m.name, '<button class="menu-i" id="fmOpen"><span class="ic" data-ic="doc"></span><span>Buka</span></button><button class="menu-i" id="fmShare"><span class="ic" data-ic="share"></span><span>Bagikan</span></button><button class="menu-i" id="fmDel"><span class="ic" data-ic="trash"></span><span>Hapus dari daftar<small>Hanya salinan di BacaPDF; berkas asli tidak terhapus</small></span></button>');
     b.querySelector('#fmOpen').onclick = () => { closeSheet(); openDoc(id); };
     b.querySelector('#fmShare').onclick = async () => { closeSheet(); shareFile(m); };
     b.querySelector('#fmDel').onclick = async () => { closeSheet(); await removeFile(id); renderRecent(); toast('Dihapus dari daftar'); };
@@ -140,7 +143,7 @@
   $('#filePick').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) addAndOpen(f); };
   $('#btnAbout').onclick = async () => {
     const info = await Native.appInfo();
-    openSheet('Tentang Tapak Dokumen', '<p class="about-p"><b>Versi ' + escH(info ? info.version : APP_VERSION) + '</b><br>Pembaca PDF, Word, Excel, dan PowerPoint yang ringan, gratis, dan tanpa iklan.</p>' +
+    openSheet('Tentang BacaPDF', '<p class="about-p"><b>Versi ' + escH(info ? info.version : APP_VERSION) + '</b><br>Pembaca PDF, Word, Excel, dan PowerPoint yang ringan, gratis, dan tanpa iklan.</p>' +
       '<p class="about-p"><b>Privasi:</b> bekerja sepenuhnya offline dan dikunci agar tidak menghubungi server mana pun. Dokumen hanya dibaca dan disimpan di HP Anda, tanpa iklan, analitik, atau akun.</p>' +
       '<p class="about-p"><b>Format:</b> PDF · DOCX · DOC (teks) · XLSX · XLS · ODS · CSV · PPTX · TXT</p>' +
       '<a class="link" href="privasi.html">Kebijakan privasi</a><a class="link" href="lisensi.html">Lisensi sumber terbuka</a>');
@@ -178,7 +181,7 @@
   /* ---------- Penampil ---------- */
   let cur = null; // { meta, viewer, temp }
   const vBody = $('#vBody');
-  let night = false; try { night = localStorage.getItem('tdok.night') === '1'; } catch (e) {}
+  let night = false; try { night = localStorage.getItem('bacapdf.night') === '1'; } catch (e) {}
   async function openData(m, blob, temp) {
     closeViewer(true);
     $('#home').hidden = true; $('#viewer').hidden = false; $('#vName').textContent = m.name;
@@ -230,18 +233,21 @@
   $('#vMore').onclick = () => {
     if (!cur) return; const v = cur.viewer || {}, m = cur.meta;
     const items = [];
+    const extra = v.menu ? v.menu() : [];
+    extra.forEach(x => items.push([x[0], x[1], x[2], x[4]]));
     if (v.toc && v.toc.length) items.push(['toc', 'list', 'Daftar isi']);
     if (v.gotoPage) items.push(['go', 'hash', 'Ke ' + (v.unit || 'halaman') + '…']);
     if (v.setZoom) items.push(['fit', 'zoom', 'Pas selebar layar']);
     if (v.night !== false) items.push(['night', 'moon', night ? 'Matikan mode malam' : 'Mode malam (latar gelap)']);
     items.push(['share', 'share', 'Bagikan']); items.push(['info', 'info', 'Info dokumen']);
-    const b = openSheet(m.name, items.map(([k, ic, t]) => '<button class="menu-i" data-k="' + k + '"><span class="ic" data-ic="' + ic + '"></span><span>' + escH(t) + '</span></button>').join(''));
+    const b = openSheet(m.name, items.map(([k, ic, t, sub]) => '<button class="menu-i" data-k="' + k + '"><span class="ic" data-ic="' + ic + '"></span><span>' + escH(t) + (sub ? '<small>' + escH(sub) + '</small>' : '') + '</span></button>').join(''));
     b.onclick = e => {
       const k = (e.target.closest('[data-k]') || {}).dataset; if (!k) return; const key = k.k; closeSheet();
+      const ex = extra.find(x => x[0] === key); if (ex) { ex[3](); return; }
       if (key === 'toc') showToc(v);
       else if (key === 'go') $('#pageBadge').onclick();
       else if (key === 'fit') v.setZoom(v.fitZoom ? v.fitZoom() : 1);
-      else if (key === 'night') { night = !night; try { localStorage.setItem('tdok.night', night ? '1' : '0'); } catch (er) {} vBody.classList.toggle('night', night); }
+      else if (key === 'night') { night = !night; try { localStorage.setItem('bacapdf.night', night ? '1' : '0'); } catch (er) {} vBody.classList.toggle('night', night); }
       else if (key === 'share') shareFile(m);
       else if (key === 'info') openSheet('Info dokumen', '<div class="kv"><span>Nama</span><b>' + escH(m.name) + '</b><span>Jenis</span><b>' + escH((m.ext || '?').toUpperCase()) + '</b><span>Ukuran</span><b>' + fmtSize(m.size) + '</b>' + (v.pages ? '<span>Jumlah ' + escH(v.unit || 'halaman') + '</span><b>' + v.pages + '</b>' : '') + (v.info || []).map(([a, c]) => '<span>' + escH(a) + '</span><b>' + escH(c) + '</b>').join('') + '<span>Ditambahkan</span><b>' + new Date(m.added).toLocaleString('id-ID') + '</b></div>');
     };
@@ -480,6 +486,125 @@
       info: [],
       destroy() { dead = true; io.disconnect(); state.forEach((s, i) => free(i)); doc.destroy(); }
     };
+    /* --- Penanda halaman & stabilo (disimpan di HP bersama info dokumen; berkas PDF asli tidak diubah) --- */
+    const marks = meta.marks || (meta.marks = { pages: [], hl: [] });
+    const saveMarks = () => { if (!(cur && cur.temp)) putMeta(meta); };
+    function drawMarks(i) {
+      const d = els[i]; d.querySelectorAll('.hlx,.bm').forEach(x => x.remove());
+      marks.hl.forEach((h, k) => { if (h.p !== i) return; h.rects.forEach(r => { const x = document.createElement('div'); x.className = 'hlx'; x.dataset.k = k; x.style.cssText = 'left:' + (r[0] * 100) + '%;top:' + (r[1] * 100) + '%;width:' + (r[2] * 100) + '%;height:' + (r[3] * 100) + '%'; d.appendChild(x); }); });
+      if (marks.pages.includes(i)) { const b = document.createElement('div'); b.className = 'bm'; d.appendChild(b); }
+    }
+    for (let i = 0; i < N; i++) drawMarks(i);
+    function toggleBookmark() {
+      const p = reflowOn ? rfPage() : curPage(), k = marks.pages.indexOf(p);
+      if (k >= 0) { marks.pages.splice(k, 1); toast('Penanda halaman ' + (p + 1) + ' dihapus'); } else { marks.pages.push(p); marks.pages.sort((a, b) => a - b); toast('Halaman ' + (p + 1) + ' ditandai'); }
+      drawMarks(p); saveMarks();
+    }
+    // Stabilo dari teks yang dipilih
+    const hlBtn = document.createElement('button'); hlBtn.className = 'hl-btn'; hlBtn.innerHTML = '<span class="hl-sw"></span>Stabilo'; hlBtn.hidden = true; document.body.appendChild(hlBtn);
+    function selInPdf() { const sel = getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return null; const n = sel.anchorNode; const el = n && (n.nodeType === 1 ? n : n.parentElement); return el && el.closest && el.closest('.textLayer') && wrap.contains(el) ? sel : null; }
+    const onSel = () => { hlBtn.hidden = reflowOn || !selInPdf(); };
+    document.addEventListener('selectionchange', onSel);
+    hlBtn.addEventListener('pointerdown', e => e.preventDefault()); // jangan hilangkan pilihan teks
+    hlBtn.onclick = () => {
+      const sel = selInPdf(); if (!sel) { hlBtn.hidden = true; return; }
+      const text = sel.toString().replace(/\s+/g, ' ').trim(); const byPage = new Map();
+      for (let r = 0; r < sel.rangeCount; r++) for (const rc of sel.getRangeAt(r).getClientRects()) {
+        if (rc.width < 2 || rc.height < 2) continue;
+        const cx = rc.left + rc.width / 2, cy = rc.top + rc.height / 2;
+        const i = els.findIndex(e => { const b = e.getBoundingClientRect(); return cx >= b.left && cx <= b.right && cy >= b.top && cy <= b.bottom; });
+        if (i < 0) continue; const b = els[i].getBoundingClientRect();
+        if (!byPage.has(i)) byPage.set(i, []);
+        byPage.get(i).push([(rc.left - b.left) / b.width, (rc.top - b.top) / b.height, rc.width / b.width, rc.height / b.height]);
+      }
+      byPage.forEach((rects, p) => { marks.hl.push({ p, rects, text, t: Date.now() }); drawMarks(p); });
+      sel.removeAllRanges(); hlBtn.hidden = true;
+      if (byPage.size) { saveMarks(); toast('Distabilo. Lihat di menu ⋮ → Penanda & stabilo'); }
+    };
+    function marksSheet() {
+      const pg = marks.pages.map(p => '<div class="mk-row"><button class="mk-go" data-p="' + p + '"><span class="ic" data-ic="bookmark"></span><span>Halaman ' + (p + 1) + '</span></button><button class="ib mk-del" data-dp="' + p + '" aria-label="Hapus"><span class="ic" data-ic="close"></span></button></div>').join('');
+      const hl = marks.hl.map((h, k) => '<div class="mk-row"><button class="mk-go" data-p="' + h.p + '"><span class="hl-sw"></span><span><b>' + escH(h.text.slice(0, 140) || '(stabilo)') + (h.text.length > 140 ? '…' : '') + '</b><small>Halaman ' + (h.p + 1) + '</small></span></button><button class="ib mk-del" data-dh="' + k + '" aria-label="Hapus"><span class="ic" data-ic="close"></span></button></div>').join('');
+      const b = openSheet('Penanda & stabilo', (pg ? '<h4 class="mk-h">Penanda halaman</h4>' + pg : '') + (hl ? '<h4 class="mk-h">Stabilo</h4>' + hl : '') + (!pg && !hl ? '<p class="about-p">Belum ada. Pilih <b>Tandai halaman ini</b> di menu, atau tekan lama teks lalu ketuk <b>Stabilo</b>.</p>' : '') + '<p class="about-p" style="font-size:12.5px">Penanda dan stabilo tersimpan di BacaPDF; berkas PDF aslinya tidak diubah.</p>');
+      b.onclick = e => {
+        const del = e.target.closest('.mk-del'), go = e.target.closest('.mk-go');
+        if (del) { if (del.dataset.dp != null) { const p = +del.dataset.dp; marks.pages.splice(marks.pages.indexOf(p), 1); drawMarks(p); } else { const h = marks.hl.splice(+del.dataset.dh, 1)[0]; if (h) drawMarks(h.p); } saveMarks(); marksSheet(); return; }
+        if (go) { closeSheet(); v.gotoPage(+go.dataset.p + 1); }
+      };
+    }
+
+    /* --- Mode baca teks: teks PDF ditata ulang mengikuti lebar layar --- */
+    let reflowOn = false, rfEl = null, rfSrch = null, pdfZoom = 1, rfZoom = 1;
+    function toParas(items) {
+      const lines = []; let cur = '', lastY = null, lastH = 10;
+      for (const it of items) {
+        if (it.str === undefined) continue;
+        const y = it.transform[5], h = Math.abs(it.transform[3]) || it.height || lastH;
+        if (lastY !== null && Math.abs(y - lastY) > h * 0.5 && cur.trim()) { lines.push({ t: cur, y: lastY, h: lastH }); cur = ''; }
+        cur += it.str; lastY = y; lastH = h;
+        if (it.hasEOL) { if (cur.trim()) lines.push({ t: cur, y, h }); cur = ''; lastY = null; }
+      }
+      if (cur.trim()) lines.push({ t: cur, y: lastY, h: lastH });
+      const paras = []; let p = null, prev = null;
+      const listStart = /^\s*(\d{1,3}[.)]|[a-zA-Z][.)]|[-•–·])\s/;
+      for (const l of lines) {
+        const t = l.t.replace(/\s+/g, ' ').trim(); if (!t) continue;
+        const gap = prev ? Math.abs(prev.y - l.y) : 0;
+        if (!p || gap > Math.max(l.h, prev.h) * 1.75 || listStart.test(t) || (prev && /[.:;]$/.test(prev.t.trim()) && prev.t.trim().length < 45)) { p = { t }; paras.push(p); }
+        else if (/[A-Za-z]-$/.test(p.t)) p.t = p.t.slice(0, -1) + t;
+        else p.t += ' ' + t;
+        prev = l;
+      }
+      return paras.map(x => x.t);
+    }
+    async function buildReflow() {
+      busy(true, 'Menyusun teks…');
+      const el = document.createElement('div'); el.className = 'reflow'; let html = '', any = false;
+      for (let i = 0; i < N; i++) {
+        const t = await pageText(i); const ps = toParas(t.tc.items); if (ps.length) any = true;
+        html += '<h6 class="rf-pg" data-p="' + i + '">Halaman ' + (i + 1) + ' / ' + N + '</h6>' + (ps.length ? ps.map(x => '<p>' + escH(x) + '</p>').join('') : '<p class="rf-empty">(tidak ada teks di halaman ini)</p>');
+        if (i % 25 === 24) await new Promise(r => setTimeout(r, 0));
+      }
+      if (!any) html = '<div class="notice">PDF ini berupa gambar (hasil pindai), jadi tidak ada teks yang bisa ditata ulang. Gunakan tampilan halaman biasa.</div>';
+      el.innerHTML = html; el.hidden = true; body.appendChild(el); busy(false);
+      rfSrch = domSearchable(el, { flat: false }); return el;
+    }
+    const rfHeads = () => rfEl.querySelectorAll('.rf-pg');
+    function rfPage() { const hs = rfHeads(), mid = body.scrollTop + body.clientHeight / 3; let k = 0; for (let i = 0; i < hs.length; i++) { if (hs[i].offsetTop * rfZoomFactor() <= mid) k = i; else break; } return k; }
+    const rfZoomFactor = () => 1;
+    async function setReflow(on) {
+      if (on === reflowOn) return;
+      const p = reflowOn ? rfPage() : curPage();
+      if (on && !rfEl) rfEl = await buildReflow();
+      if (find.q) closeFind();
+      reflowOn = on; wrap.hidden = on; rfEl.hidden = !on; hlBtn.hidden = true;
+      if (on) { pdfZoom = v.zoom; v.zoom = rfZoom; rfEl.style.fontSize = (17 * rfZoom) + 'px'; const h = rfHeads()[p]; body.scrollLeft = 0; body.scrollTop = h ? h.offsetTop - 4 : 0; }
+      else { rfZoom = v.zoom; v.zoom = pdfZoom; layout(); body.scrollTop = els[p].offsetTop - 6; ensure(); }
+      badge((p + 1) + ' / ' + N);
+    }
+    // bungkus fungsi tampilan halaman agar mengikuti mode baca teks
+    const P0 = { setZoom: v.setZoom, gotoPage: v.gotoPage, onScroll: v.onScroll, getPos: v.getPos, restore: v.restore, search: v.search, show: v.show, clearSearch: v.clearSearch };
+    Object.assign(v, {
+      zoomEl: () => reflowOn ? rfEl : wrap,
+      setZoom(z) { if (!reflowOn) return P0.setZoom.call(v, z); v.zoom = rfZoom = Math.max(0.6, Math.min(3, z)); rfEl.style.fontSize = (17 * v.zoom) + 'px'; },
+      gotoPage(n) { if (!reflowOn) return P0.gotoPage.call(v, n); const h = rfHeads()[n - 1]; if (h) body.scrollTop = h.offsetTop - 4; badge(n + ' / ' + N); },
+      onScroll() { if (!reflowOn) return P0.onScroll.call(v); badge((rfPage() + 1) + ' / ' + N); },
+      getPos() { const p = reflowOn ? { page: rfPage(), off: 0, zoom: pdfZoom, label: 'hal. ' + (rfPage() + 1) } : P0.getPos.call(v); p.reflow = reflowOn; p.rfZoom = reflowOn ? v.zoom : rfZoom; return p; },
+      async restore(pos) { if (pos.rfZoom) rfZoom = pos.rfZoom; if (pos.reflow) { pdfZoom = pos.zoom || 1; await setReflow(true); v.gotoPage((pos.page || 0) + 1); } else P0.restore.call(v, pos); },
+      search(q, pr) { return reflowOn ? rfSrch.search(q) : P0.search.call(v, q, pr); },
+      show(k) { return reflowOn ? rfSrch.show(k) : P0.show.call(v, k); },
+      clearSearch() { if (rfSrch) rfSrch.clearSearch(); P0.clearSearch.call(v); },
+      fitZoom: () => 1,
+      menu() {
+        const bm = marks.pages.includes(reflowOn ? rfPage() : curPage());
+        return [
+          ['reflow', 'text', reflowOn ? 'Tampilan halaman (asli)' : 'Mode baca teks', () => setReflow(!reflowOn), reflowOn ? '' : 'Teks mengikuti lebar layar, huruf bisa diperbesar'],
+          ['bm', 'bookmark', bm ? 'Hapus penanda halaman ini' : 'Tandai halaman ini', toggleBookmark],
+          ['marks', 'list', 'Penanda & stabilo' + (marks.pages.length + marks.hl.length ? ' (' + (marks.pages.length + marks.hl.length) + ')' : ''), marksSheet]
+        ];
+      }
+    });
+    const destroy0 = v.destroy; v.destroy = () => { document.removeEventListener('selectionchange', onSel); hlBtn.remove(); destroy0(); };
+
     doc.getOutline().then(o => { const flat = []; const walk = (items, l) => (items || []).forEach(it => { flat.push({ title: it.title, dest: it.dest, level: l }); if (l < 3) walk(it.items, l + 1); }); walk(o, 0); v.toc = flat; }).catch(() => {});
     doc.getMetadata().then(md => { const inf = md && md.info || {}; if (inf.Title) v.info.push(['Judul', inf.Title]); if (inf.Author) v.info.push(['Penulis', inf.Author]); if (inf.Creator) v.info.push(['Dibuat dengan', inf.Creator]); }).catch(() => {});
     badge('1 / ' + N);
@@ -561,11 +686,11 @@
     return v;
   }
   async function OldPptViewer(body) {
-    body.innerHTML = '<div class="notice"><b>Format PowerPoint lama (.ppt) belum didukung.</b><br>Simpan ulang berkas sebagai <b>.pptx</b> atau <b>PDF</b> di komputer, lalu buka lagi di Tapak Dokumen.</div>';
+    body.innerHTML = '<div class="notice"><b>Format PowerPoint lama (.ppt) belum didukung.</b><br>Simpan ulang berkas sebagai <b>.pptx</b> atau <b>PDF</b> di komputer, lalu buka lagi di BacaPDF.</div>';
     return { night: false };
   }
   async function UnknownViewer(body, blob, meta) {
-    body.innerHTML = '<div class="notice"><b>Format ini belum didukung' + (meta.ext ? ' (.' + escH(meta.ext) + ')' : '') + '.</b><br>Tapak Dokumen membuka PDF, Word (.docx/.doc), Excel (.xlsx/.xls/.ods/.csv), PowerPoint (.pptx), dan teks (.txt).</div>';
+    body.innerHTML = '<div class="notice"><b>Format ini belum didukung' + (meta.ext ? ' (.' + escH(meta.ext) + ')' : '') + '.</b><br>BacaPDF membuka PDF, Word (.docx/.doc), Excel (.xlsx/.xls/.ods/.csv), PowerPoint (.pptx), dan teks (.txt).</div>';
     return { night: false };
   }
 
@@ -594,7 +719,7 @@
       let h = '<table class="xl"><colgroup><col style="width:44px">';
       for (let c = rng.s.c; c <= rng.e.c; c++) { const w = cols[c] && (cols[c].wpx || (cols[c].wch && cols[c].wch * 7.5)); h += '<col' + (w ? ' style="width:' + Math.round(Math.max(30, Math.min(400, w))) + 'px"' : '') + '>'; }
       h += '</colgroup><thead><tr><th></th>'; for (let c = rng.s.c; c <= rng.e.c; c++) h += '<th>' + colName(c) + '</th>'; h += '</tr></thead><tbody></tbody></table>';
-      wrap.innerHTML = h; more();
+      wrap.innerHTML = h; more(Math.min(rng.e.r, rng.s.r + 40)); applyFreeze();
       $('#vSub').textContent = fmtSize(meta.size) + ' · ' + names[i] + ' · ' + (rng.e.r - rng.s.r + 1) + ' baris';
     }
     function more(upto) {
@@ -622,6 +747,30 @@
       if (!search.q) return;
       search.hits.forEach((h, k) => { if (h.s !== si) return; const td = wrap.querySelector('td[data-r="' + h.r + '"][data-c="' + h.c + '"]'); if (td) { td.classList.add('hl'); td.classList.toggle('cur', k === search.cur); } });
     }
+    /* Baris judul tetap terlihat saat digulir. Otomatis: baris pertama (dari 15 teratas) yang terisi di sebagian besar
+       kolom; bisa diubah lewat menu dan diingat per lembar. */
+    const frz = meta.frz || (meta.frz = {});
+    function autoHeader() {
+      let best = -1, cnt = [];
+      for (let r = rng.s.r; r <= Math.min(rng.e.r, rng.s.r + 14); r++) { let n = 0; for (let c = rng.s.c; c <= rng.e.c; c++) { const cell = ws[XLSX.utils.encode_cell({ r, c })]; if (cell && cell.v !== '' && cell.v != null) n++; } cnt.push([r, n]); }
+      const mx = Math.max(0, ...cnt.map(x => x[1])); if (mx < 2) return -1;
+      const hit = cnt.find(x => x[1] >= Math.max(2, mx * 0.6)); best = hit ? hit[0] : -1;
+      return best;
+    }
+    function headerRow() { const k = names[si]; return frz[k] != null ? frz[k] : autoHeader(); }
+    function applyFreeze() {
+      wrap.querySelectorAll('tr.frz').forEach(t => t.classList.remove('frz'));
+      const r = headerRow(); if (r < 0 || rng.e.r - rng.s.r < 3) return;
+      if (r > rng.s.r + shown - 1) more(r + 20);
+      const th = wrap.querySelector('thead tr'); wrap.style.setProperty('--hh', (th ? th.getBoundingClientRect().height / (parseFloat(wrap.style.zoom) || 1) : 25) + 'px');
+      const tdx = wrap.querySelector('td[data-r="' + r + '"]'); if (tdx) tdx.parentElement.classList.add('frz');
+    }
+    async function askHeader() {
+      const r = headerRow();
+      const n = await ask('Baris judul', 'Nomor baris yang tetap terlihat (0 = tidak ada)', { type: 'number', attrs: 'inputmode="numeric" min="0"', value: r >= 0 ? r + 1 : 0, ok: 'Simpan', note: 'Baris ini tetap tampil di atas saat tabel digulir ke bawah. Saat ini: ' + (r >= 0 ? 'baris ' + (r + 1) : 'tidak ada') + '.' });
+      if (n == null || n === '') return; const k = parseInt(n, 10); if (isNaN(k) || k < 0) return;
+      frz[names[si]] = k === 0 ? -1 : k - 1; applyFreeze(); if (!(cur && cur.temp)) putMeta(meta);
+    }
     foot.onclick = e => { const b = e.target.closest('[data-s]'); if (b) { open(+b.dataset.s); paintHits(); } };
     open(0);
     const z = domZoom(wrap, () => 1);
@@ -646,6 +795,7 @@
       getPos() { return { s: si, top: body.scrollTop, left: body.scrollLeft, zoom: this.zoom, label: names[si] }; },
       restore(p) { if (p.s && p.s < names.length) open(p.s, true); if (p.zoom) this.setZoom(p.zoom); if (p.top > body.scrollHeight - body.clientHeight) more(Math.round(p.top / 24) + 50); body.scrollTop = p.top || 0; body.scrollLeft = p.left || 0; },
       info: [['Lembar kerja', names.join(', ')]],
+      menu: () => [['frz', 'freeze', 'Baris judul tetap terlihat…', askHeader, (headerRow() >= 0 ? 'Sekarang: baris ' + (headerRow() + 1) : 'Sekarang: tidak ada')]],
       night: false,
       destroy() { foot.innerHTML = ''; foot.hidden = true; $('#viewer').classList.remove('has-foot'); }
     });

@@ -1,18 +1,20 @@
-# Listing Google Play — Tapak Dokumen
+# Listing Google Play — BacaPDF
 
-**Nama aplikasi (≤30):** Tapak Dokumen: PDF, Word, Excel
+**Nama aplikasi (≤30):** BacaPDF: PDF, Word, Excel, PPT
 
 **Deskripsi singkat (≤80):**
 Baca PDF, Word, Excel & PowerPoint offline. Cari teks cepat. Ringan, tanpa iklan.
 
 **Deskripsi lengkap:**
-Tapak Dokumen adalah pembaca dokumen yang ringan untuk membuka lampiran kerja sehari-hari: surat, SK, laporan, tabel, dan bahan paparan. Gratis, tanpa iklan, dan bekerja sepenuhnya offline.
+BacaPDF adalah pembaca dokumen yang ringan untuk membuka lampiran kerja sehari-hari: surat, SK, laporan, tabel, dan bahan paparan. Gratis, tanpa iklan, dan bekerja sepenuhnya offline.
 
 📄 PDF
 • Tampilan tajam, perbesar dengan dua jari atau ketuk dua kali
 • Cari kata di seluruh dokumen, hasil disorot dan bisa dilompati satu per satu
 • Pilih dan salin teks, daftar isi (bookmark), lompat ke halaman
 • Membuka PDF berkata sandi
+• Mode baca teks: teks mengikuti lebar layar, huruf bisa diperbesar, tanpa geser kiri-kanan
+• Tandai halaman penting dan stabilo kalimat (berkas asli tidak diubah)
 
 📝 Word
 • DOCX lengkap dengan tabel, gambar, header dan footer
@@ -22,6 +24,7 @@ Tapak Dokumen adalah pembaca dokumen yang ringan untuk membuka lampiran kerja se
 • XLSX, XLS, ODS, dan CSV
 • Pindah lembar kerja, sel gabungan, angka dengan format Indonesia (12,5 · 1.234,50)
 • Cari di semua lembar sekaligus
+• Baris judul tabel tetap terlihat saat digulir
 
 📽️ PowerPoint
 • PPTX, semua slide dalam satu gulungan

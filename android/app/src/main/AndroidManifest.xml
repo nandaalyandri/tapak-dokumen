@@ -24,7 +24,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- "Buka dengan Tapak Dokumen" dari WhatsApp, Gmail, File Manager, Drive -->
+            <!-- "Buka dengan BacaPDF" dari WhatsApp, Gmail, File Manager, Drive -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -45,7 +45,7 @@
                 <data android:mimeType="application/rtf" />
                 <data android:mimeType="text/rtf" />
             </intent-filter>
-            <!-- "Bagikan ke Tapak Dokumen" -->
+            <!-- "Bagikan ke BacaPDF" -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

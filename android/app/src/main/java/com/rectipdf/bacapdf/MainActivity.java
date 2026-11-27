@@ -1,4 +1,4 @@
-package com.rectipdf.dokumen;
+package com.rectipdf.bacapdf;
 
 import android.os.Bundle;
 

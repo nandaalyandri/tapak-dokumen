@@ -1,11 +1,11 @@
-# Kebijakan Privasi Tapak Dokumen
+# Kebijakan Privasi BacaPDF
 
 Berlaku sejak 26 November 2026. Pengembang: RectiPDF.
 
 
 ## Ringkasnya
 
-Tapak Dokumen **tidak mengumpulkan, mengirim, atau membagikan data apa pun**. Aplikasi ini bekerja sepenuhnya offline dan dikunci agar tidak menghubungi server mana pun, sehingga dokumen dan data Anda tidak keluar dari HP. Tidak ada iklan, analitik, atau akun.
+BacaPDF **tidak mengumpulkan, mengirim, atau membagikan data apa pun**. Aplikasi ini bekerja sepenuhnya offline dan dikunci agar tidak menghubungi server mana pun, sehingga dokumen dan data Anda tidak keluar dari HP. Tidak ada iklan, analitik, atau akun.
 
 
 ## Dokumen yang Anda buka
@@ -15,7 +15,7 @@ Dokumen yang Anda buka (PDF, Word, Excel, PowerPoint, teks) dibaca langsung di H
 
 ## Izin
 
-Tapak Dokumen tidak meminta izin lokasi, kamera, mikrofon, kontak, atau penyimpanan. (Izin teknis "akses jaringan" bawaan kerangka aplikasi tetap tercantum, tetapi tidak dipakai.) Akses ke dokumen hanya terjadi saat Anda memilih berkas atau membukanya dari aplikasi lain.
+BacaPDF tidak meminta izin lokasi, kamera, mikrofon, kontak, atau penyimpanan. (Izin teknis "akses jaringan" bawaan kerangka aplikasi tetap tercantum, tetapi tidak dipakai.) Akses ke dokumen hanya terjadi saat Anda memilih berkas atau membukanya dari aplikasi lain.
 
 
 ## Berbagi
@@ -35,4 +35,4 @@ Jika kebijakan ini berubah, versi terbaru dimuat di halaman ini dan di dalam apl
 
 ## Kontak
 
-Pertanyaan tentang privasi dapat dikirim melalui alamat email pengembang yang tercantum di halaman Google Play Tapak Dokumen.
+Pertanyaan tentang privasi dapat dikirim melalui alamat email pengembang yang tercantum di halaman Google Play BacaPDF.

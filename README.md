@@ -1,10 +1,14 @@
-# Tapak Dokumen
+# BacaPDF (sebelumnya Tapak Dokumen)
+
+ID aplikasi: `com.rectipdf.bacapdf`. Judul Play: "BacaPDF: PDF, Word, Excel, PPT".
 
 Pembaca dokumen Android yang ringan, gratis, tanpa iklan, dan sepenuhnya offline.
 
-- **PDF**: tampilan tajam, cari teks + sorotan, pilih/salin teks, daftar isi, ke halaman, kata sandi, zoom cubit, mode malam
+- **PDF**: tampilan tajam, cari teks + sorotan, pilih/salin teks, daftar isi, ke halaman, kata sandi, zoom cubit, mode malam,
+  mode baca teks (reflow), penanda halaman, stabilo (disimpan di `meta.marks`, PDF asli tidak diubah)
 - **Word**: `.docx` (tata letak, tabel, gambar), `.doc` lama (teks), `.rtf` (teks)
-- **Excel**: `.xlsx`, `.xls`, `.ods`, `.csv` — lembar kerja, sel gabungan, cari di semua lembar, angka format Indonesia
+- **Excel**: `.xlsx`, `.xls`, `.ods`, `.csv` — lembar kerja, sel gabungan, cari di semua lembar, angka format Indonesia,
+  baris judul tetap terlihat (otomatis, bisa diubah per lembar)
 - **PowerPoint**: `.pptx` (semua slide), `.ppt` lama belum didukung
 - **Teks**: `.txt`, `.json`, `.xml`, `.log`
 - Daftar "Terakhir dibuka" (salinan disimpan di HP, maks. 60 berkas / 600 MB), posisi baca diingat

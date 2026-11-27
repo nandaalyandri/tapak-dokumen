@@ -1,6 +1,6 @@
 {
-  "appId": "com.rectipdf.dokumen",
-  "appName": "Tapak Dokumen",
+  "appId": "com.rectipdf.bacapdf",
+  "appName": "BacaPDF",
   "webDir": "www",
   "android": {
     "allowMixedContent": false,

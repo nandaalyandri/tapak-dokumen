@@ -1,7 +1,7 @@
 {
-  "name": "tapak-dokumen",
+  "name": "bacapdf",
   "version": "1.0.0",
-  "description": "Tapak Dokumen – pembaca PDF, Word, Excel, PowerPoint offline",
+  "description": "BacaPDF – pembaca PDF, Word, Excel, PowerPoint offline",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {

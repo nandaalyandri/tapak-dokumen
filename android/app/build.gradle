@@ -8,10 +8,10 @@ def ksValue = { String key, String env -> keystoreProps.getProperty(key) ?: Syst
 def releaseStoreFile = ksValue("storeFile", "TD_KEYSTORE_PATH")
 
 android {
-    namespace = "com.rectipdf.dokumen"
+    namespace = "com.rectipdf.bacapdf"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.rectipdf.dokumen"
+        applicationId "com.rectipdf.bacapdf"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode((System.getenv("TD_VERSION_CODE") ?: "1").toInteger())

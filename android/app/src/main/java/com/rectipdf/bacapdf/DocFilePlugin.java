@@ -1,4 +1,4 @@
-package com.rectipdf.dokumen;
+package com.rectipdf.bacapdf;
 
 import android.content.Intent;
 import android.database.Cursor;
@@ -12,7 +12,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 /**
- * Berkas yang dikirim aplikasi lain ke Tapak Dokumen:
+ * Berkas yang dikirim aplikasi lain ke BacaPDF:
  *  - "Buka dengan" (ACTION_VIEW) dari WhatsApp, Gmail, File Manager, Drive
  *  - "Bagikan ke" (ACTION_SEND)
  * getPending() → { uri, name, size, mime } atau kosong; event "file" untuk berkas yang datang saat aplikasi terbuka.

@@ -1,4 +1,4 @@
-/* Tapak Dokumen — jembatan ke Android (Capacitor). Di browser semua fungsi jatuh ke cara web. */
+/* BacaPDF — jembatan ke Android (Capacitor). Di browser semua fungsi jatuh ke cara web. */
 (function () {
   'use strict';
   const C = window.Capacitor;
