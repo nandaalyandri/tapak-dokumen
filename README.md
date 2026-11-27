@@ -29,3 +29,6 @@ Uji di browser: `npx http-server www`.
 - (27 Nov 2026) Word: saat membuka dokumen (kemungkinan .docx), isi sel tabel menjadi rata tengah semua; seharusnya
   mengikuti perataan asli (kiri/kanan/tengah per paragraf). Periksa CSS docx-preview (perataan tabel `jc=center`
   kemungkinan menurun ke isi sel) dan uji dengan dokumen asli dari pengguna.
+  Tangkapan layar pengguna (dokumen verifikasi PBPH .docx): kolom label & nilai pada tabel tanpa garis (Nama Perusahaan : ...)
+  dan sel tabel bergaris (Ringkasan, Keterangan) semuanya rata tengah, padahal aslinya rata kiri. Juga baris tabel terlihat
+  rapat (jarak antarbaris & padding sel kecil). Judul dokumen memang rata tengah (benar).
