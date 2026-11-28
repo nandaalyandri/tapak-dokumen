@@ -62,3 +62,14 @@ Uji di browser: `npx http-server www`.
   Dugaan: format gambar yang tidak didukung WebView (EMF/WMF/TIFF), gambar tertaut (r:link/URL luar, terblokir CSP & offline),
   atau SVG tanpa cadangan PNG. Perlu berkas contoh. Rencana: deteksi format, ubah EMF/WMF → tampilkan pesan "format gambar
   belum didukung" + tombol buka di aplikasi lain; dukung SVG/PNG cadangan.
+
+## Rencana: Flipbook (29 Nov 2026) — INGATKAN PENGGUNA sebelum update berikutnya, JANGAN dikerjakan sebelum diminta
+Dasar: konverter milik pengguna `BUPH_Flipbook_Converter.html` (portrait, balik ke samping) dan `BUPH_Flipbook_Lanskap.html`
+(kalender, balik ke atas, jilid spiral). Mesin balik: StPageFlip (MIT, sudah tertanam di berkas itu).
+- Satu fitur "Buat flipbook" (Alat PDF + menu ⋮ penampil "Jadikan flipbook"), pilihan Buku (portrait) / Kalender (lanskap),
+  saran otomatis dari orientasi halaman/PPTX.
+- Pengaturan: judul, label, ukuran Hemat/Seimbang/Tajam (keduanya), bahasa tombol, warna tema, sampul tebal, spiral (kalender).
+- KEPUTUSAN: TANPA logo sama sekali (aplikasi umum; tidak ada logo Kemenhut). Teks kredit: "Created by BacaPDF".
+- Hasil: satu berkas .html offline → bagikan (WhatsApp) + pratinjau di aplikasi. Semua pustaka lokal (tanpa CDN).
+- Tambahan perlu: StPageFlip ±45 KB, html2canvas ±200 KB, templat ±100 KB (±0,35 MB total).
+- KEPUTUSAN: BacaPDF TIDAK membuka berkas flipbook .html kiriman orang (cukup browser).
