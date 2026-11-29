@@ -78,4 +78,4 @@ Dasar: konverter milik pengguna `BUPH_Flipbook_Converter.html` (portrait, balik 
   (konverter pengguna sudah memakai StPageFlip usePortrait:true — dicek ulang di HP); suara membalik halaman (opsional,
   mati secara bawaan).
 - Ditunda: daftar isi flipbook dari bookmark PDF; flipbook dari beberapa berkas sekaligus.
-- Belum dijawab: pratinjau perkiraan ukuran berkas sebelum disimpan.
+- Disetujui: pratinjau perkiraan ukuran sebelum disimpan (mis. "Perkiraan ukuran: 6,2 MB (Seimbang)"), bisa ganti ke Hemat.
