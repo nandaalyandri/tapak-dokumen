@@ -73,3 +73,9 @@ Dasar: konverter milik pengguna `BUPH_Flipbook_Converter.html` (portrait, balik 
 - Hasil: satu berkas .html offline → bagikan (WhatsApp) + pratinjau di aplikasi. Semua pustaka lokal (tanpa CDN).
 - Tambahan perlu: StPageFlip ±45 KB, html2canvas ±200 KB, templat ±100 KB (±0,35 MB total).
 - KEPUTUSAN: BacaPDF TIDAK membuka berkas flipbook .html kiriman orang (cukup browser).
+- (29 Nov) Teks "Created by BacaPDF" bisa dimatikan (aktif secara bawaan).
+- Disetujui: tautan di PDF tetap bisa diklik (getAnnotations → area tautan di atas gambar halaman); mode HP satu halaman
+  (konverter pengguna sudah memakai StPageFlip usePortrait:true — dicek ulang di HP); suara membalik halaman (opsional,
+  mati secara bawaan).
+- Ditunda: daftar isi flipbook dari bookmark PDF; flipbook dari beberapa berkas sekaligus.
+- Belum dijawab: pratinjau perkiraan ukuran berkas sebelum disimpan.
