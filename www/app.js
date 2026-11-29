@@ -36,6 +36,8 @@
     rotate: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     check: '<path d="m5 12 5 5 9-10"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    book: '<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5zM12 6v14.5"/>',
     left: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>',
     lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
@@ -252,6 +254,7 @@
     const items = [];
     const extra = v.menu ? v.menu() : [];
     extra.forEach(x => items.push([x[0], x[1], x[2], x[4]]));
+    if (/^(pdf|docx|docm|pptx|ppsx)$/.test(m.ext) && window.Tools) items.push(['flip', 'book', 'Buat flipbook', 'Jadi buku digital (HTML) untuk dibagikan']);
     if (v.toc && v.toc.length) items.push(['toc', 'list', 'Daftar isi']);
     if (v.gotoPage) items.push(['go', 'hash', 'Ke ' + (v.unit || 'halaman') + '…']);
     if (v.setZoom) items.push(['fit', 'zoom', 'Pas selebar layar']);
@@ -261,7 +264,8 @@
     b.onclick = e => {
       const k = (e.target.closest('[data-k]') || {}).dataset; if (!k) return; const key = k.k; closeSheet();
       const ex = extra.find(x => x[0] === key); if (ex) { ex[3](); return; }
-      if (key === 'toc') showToc(v);
+      if (key === 'flip') { closeViewer(); Tools.forCurrent('flip', m); }
+      else if (key === 'toc') showToc(v);
       else if (key === 'go') $('#pageBadge').onclick();
       else if (key === 'fit') v.setZoom(v.fitZoom ? v.fitZoom() : 1);
       else if (key === 'night') { night = !night; try { localStorage.setItem('bacapdf.night', night ? '1' : '0'); } catch (er) {} vBody.classList.toggle('night', night); }
@@ -271,7 +275,7 @@
   };
   function pdfToolsForCurrent() {
     if (!cur || !window.Tools) return; const m = cur.meta;
-    const items = [['sign', 'sign', 'Tanda tangan'], ['numbers', 'numbers', 'Nomor halaman'], ['pages', 'pages', 'Atur halaman (ambil, hapus, putar, urutkan)'], ['compress', 'compress', 'Kecilkan ukuran'], ['merge', 'merge', 'Gabung dengan PDF lain']];
+    const items = [['sign', 'sign', 'Tanda tangan'], ['numbers', 'numbers', 'Nomor halaman'], ['pages', 'pages', 'Atur halaman (ambil, hapus, putar, urutkan)'], ['compress', 'compress', 'Kecilkan ukuran'], ['merge', 'merge', 'Gabung dengan PDF lain'], ['flip', 'book', 'Buat flipbook']];
     const b = openSheet('Alat PDF', items.map(([k, i, t]) => '<button class="menu-i" data-k="' + k + '"><span class="ic" data-ic="' + i + '"></span><span>' + escH(t) + '</span></button>').join(''));
     b.onclick = e => { const k = (e.target.closest('[data-k]') || {}).dataset; if (!k) return; closeSheet(); const key = k.k; closeViewer(); Tools.forCurrent(key, m); };
   }
@@ -846,6 +850,6 @@
   document.addEventListener('dragover', e => e.preventDefault());
   document.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) addAndOpen(f); });
   // Dipakai tools.js (Pindai & Alat PDF)
-  window.BP = { $, escH, toast, busy, openSheet, closeSheet, ask, loadScript, loadPdfjs, allMeta, getMeta, getBlob, addAndOpen, fmtSize, paintIcons, IC, renderRecent, get cur() { return cur; } };
+  window.BP = { fixOfficeImages, kindOf, extOf, $, escH, toast, busy, openSheet, closeSheet, ask, loadScript, loadPdfjs, allMeta, getMeta, getBlob, addAndOpen, fmtSize, paintIcons, IC, renderRecent, get cur() { return cur; } };
   if (location.hostname === 'localhost' && !Native.isNative) window.__TD = { addAndOpen, openDoc, allMeta, get cur() { return cur; } };
 })();

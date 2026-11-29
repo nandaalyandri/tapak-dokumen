@@ -63,7 +63,10 @@ Uji di browser: `npx http-server www`.
   atau SVG tanpa cadangan PNG. Perlu berkas contoh. Rencana: deteksi format, ubah EMF/WMF → tampilkan pesan "format gambar
   belum didukung" + tombol buka di aplikasi lain; dukung SVG/PNG cadangan.
 
-## Rencana: Flipbook (29 Nov 2026) — INGATKAN PENGGUNA sebelum update berikutnya, JANGAN dikerjakan sebelum diminta
+## Flipbook (rencana 29 Nov 2026) — SELESAI 29 Nov 2026
+Berkas: `www/flipbook.js` (layar & konversi), `www/flip-make.js` (penyusun HTML), `flip-zoom.js`/`flip-spiral.js` (ikut ditanam ke HTML),
+`flip-view.html/.js` (pratinjau di bingkai sandbox). Pustaka: page-flip 2.0.7 (StPageFlip, MIT), html2canvas 1.4.1 (MIT).
+Diuji Playwright: PDF bertautan (tautan internal & web), PPTX→kalender spiral, DOCX tanpa kredit, satu halaman di HP tegak.
 Dasar: konverter milik pengguna `BUPH_Flipbook_Converter.html` (portrait, balik ke samping) dan `BUPH_Flipbook_Lanskap.html`
 (kalender, balik ke atas, jilid spiral). Mesin balik: StPageFlip (MIT, sudah tertanam di berkas itu).
 - Satu fitur "Buat flipbook" (Alat PDF + menu ⋮ penampil "Jadikan flipbook"), pilihan Buku (portrait) / Kalender (lanskap),

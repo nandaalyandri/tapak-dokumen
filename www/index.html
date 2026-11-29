@@ -29,6 +29,7 @@
     </div>
     <input type="file" id="imgPick" hidden multiple accept="image/*">
     <input type="file" id="pdfPick" hidden multiple accept=".pdf,application/pdf">
+    <input type="file" id="docPick" hidden multiple accept=".pdf,.docx,.pptx,image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation">
     <input type="file" id="filePick" hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.xlsm,.ods,.csv,.ppt,.pptx,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/csv,text/plain">
     <div class="recent-head">
       <h2>Terakhir dibuka</h2>
@@ -77,6 +78,7 @@
 <div id="toast" hidden></div>
 <div id="busy" hidden><div class="spin"></div><span id="busyT">Membuka…</span></div>
 
+<div id="fbWork" aria-hidden="true"></div>
 <script src="native.js"></script>
 <script src="app.js"></script>
 <script src="tools.js"></script>

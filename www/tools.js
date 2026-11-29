@@ -74,6 +74,24 @@
     });
   }
 
+  /* ---------- Memilih dokumen apa pun untuk flipbook: PDF, Word, PowerPoint, atau gambar ---------- */
+  function pickDoc() {
+    return new Promise(async res => {
+      const ok = m => /^(pdf|docx|docm|pptx|ppsx)$/.test(m.ext);
+      const list = (await B.allMeta()).filter(ok).sort((a, b) => b.opened - a.opened); let done = false;
+      const b = B.openSheet('Pilih dokumen untuk flipbook',
+        '<button class="menu-i" id="pdDev">' + ic('folder') + '<span>Dari penyimpanan HP…<small>PDF, DOCX, PPTX, atau beberapa gambar sekaligus</small></span></button>' +
+        (list.length ? '<h4 class="mk-h">Terakhir dibuka</h4>' + list.map(m => '<button class="menu-i pp-i" data-id="' + m.id + '"><span class="ft ' + (m.ext === 'pdf' ? 'pdf' : /doc/.test(m.ext) ? 'word' : 'ppt') + ' sm">' + escH(m.ext.toUpperCase()) + '</span><span>' + escH(m.name) + '<small>' + B.fmtSize(m.size) + '</small></span></button>').join('') : ''),
+        () => { if (!done) { done = true; res(null); } });
+      b.querySelector('#pdDev').onclick = () => {
+        const inp = $('#docPick');
+        inp.onchange = e => { const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return; done = true; B.closeSheet(); res(fs.map(f => ({ name: f.name, blob: f }))); };
+        inp.click();
+      };
+      b.querySelectorAll('.pp-i').forEach(el => el.onclick = async () => { const m = list.find(x => x.id === el.dataset.id); done = true; B.closeSheet(); res([{ name: m.name, blob: await B.getBlob(m.id) }]); });
+    });
+  }
+
   /* ---------- Gambar halaman PDF kecil-kecil (pdf.js) ---------- */
   async function renderPage(pdf, i, width, rot) {
     const page = await pdf.getPage(i + 1);
@@ -96,6 +114,7 @@
       ['sign', 'sign', 'Tanda tangan', 'Bubuhkan tanda tangan atau paraf'],
       ['numbers', 'numbers', 'Nomor halaman', 'Tambahkan nomor di setiap halaman'],
       ['img', 'image', 'Gambar ke PDF', 'Foto/gambar dari galeri jadi PDF'],
+      ['flip', 'book', 'Buat flipbook', 'PDF, Word, PowerPoint, atau gambar jadi buku digital HTML'],
       ['scan', 'camera', 'Pindai dokumen', 'Foto kertas, diluruskan otomatis']
     ];
     const b = B.openSheet('Alat PDF', items.map(([k, i, t, d]) => '<button class="menu-i" data-k="' + k + '">' + ic(i) + '<span>' + escH(t) + '<small>' + escH(d) + '</small></span></button>').join('') +
@@ -106,6 +125,7 @@
     try {
       if (k === 'scan') return scanner();
       if (k === 'img') return scanner({ gallery: true });
+      if (k === 'flip') { const src = preset || await pickDoc(); if (!src || !src.length) return; await B.loadScript('flip-make.js'); await B.loadScript('flipbook.js'); return Flipbook.open(src); }
       const files = preset || await pickPdfs(k === 'merge', k === 'merge' ? 'Pilih PDF yang digabung (urut sesuai ketukan)' : null);
       if (!files || !files.length) return;
       if (k === 'merge') return mergeTool(files);
@@ -564,6 +584,7 @@
   /* ---------- Sambungan ke beranda & penampil ---------- */
   $('#btnScan').onclick = () => scanner();
   $('#btnTools').onclick = toolsMenu;
+  window.ToolsUI = { push, pop, rerender, setSub, footButtons, ic, saveOut, get depth() { return stack.length; } };
   window.Tools = {
     open: () => stack.length > 0,
     back: () => (stack.length ? pop() : false),
