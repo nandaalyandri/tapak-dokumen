@@ -12,10 +12,21 @@ Pembaca dokumen Android yang ringan, gratis, tanpa iklan, dan sepenuhnya offline
 - **PowerPoint**: `.pptx` (semua slide), `.ppt` lama belum didukung
 - **Teks**: `.txt`, `.json`, `.xml`, `.log`
 - **Pindai** (`www/tools.js`): kamera (@capacitor/camera) atau galeri → deteksi tepi kertas (Otsu + wilayah terang terbesar,
-  sudut bisa digeser) → homografi → filter (hilangkan bayangan; Dokumen/Abu-abu/Hitam-putih) → PDF (pdf-lib)
+  sudut bisa digeser) → homografi → filter (hilangkan bayangan; Dokumen/Abu-abu/Hitam-putih) → PDF (pdf-lib).
+  Sejak 17 Des 2026: foto asli disimpan sebagai berkas (bukan kanvas 20 MB), salinan kecil 900 px untuk edit/pratinjau,
+  pelurusan+filter ukuran penuh (maks 2000 px) hanya sekali saat Simpan PDF; kamera beruntun; tombol Pratinjau
 - **Alat PDF** (`www/tools.js`, pdf-lib + pdf.js): gabung, atur halaman (ambil/hapus/putar/urutkan), kecilkan (render ulang
   JPEG 150/110/80 dpi), tanda tangan gambar (disimpan di localStorage, bukan TTE), nomor halaman, gambar → PDF.
   Penempatan memperhitungkan /Rotate halaman (`visToPdf`). Hasil selalu PDF baru; berkas asli tidak diubah.
+  17 Des 2026: **PDF ke gambar (JPG)** (rentang halaman, 3 kualitas, dibagikan lewat `Native.shareMany`), **Ekstrak teks (.txt)**,
+  **Simpan PDF dengan stabilo** (stabilo `meta.marks.hl` digambar ke PDF baru, blend Multiply, memperhitungkan /Rotate).
+  Batch 2 (17 Des 2026): **Isi formulir** (kolom AcroForm teks/centang/pilihan lewat pdf-lib, opsi kunci isian, kolom banyak baris berukuran otomatis dipaksa 11 pt)
+  dan **Tulis di halaman** (teks, tanggal hari ini, centang, silang; warna/ukuran; memperhitungkan /Rotate; karakter di luar WinAnsi jadi "?").
+  `addAndOpen` kini membandingkan isi berkas (bukan hanya nama+ukuran) sebelum menganggapnya duplikat.
+  Batch 3 (17 Des 2026): **Cari di isi semua dokumen** (`www/cari-semua.js`, tombol di beranda): teks tiap dokumen di "Terakhir dibuka" diambil sekali
+  (PDF per halaman, DOCX/DOC/RTF/TXT, PPTX per slide, Excel per lembar), disimpan di IndexedDB penyimpanan `text` (DB v2, sah naik dari v1),
+  dihapus bersama dokumennya; hasil berupa cuplikan, ketuk untuk loncat ke halaman/kecocokan (`openDoc(id, jump)` + `applyJump`). Maks 60 MB per berkas, 2,5 juta karakter.
+  Aplikasi tetap offline (tanpa CDN).
 - Daftar "Terakhir dibuka" (salinan disimpan di HP, maks. 60 berkas / 600 MB), posisi baca diingat
 - Buka langsung dari WhatsApp/Gmail/File Manager ("Buka dengan" dan "Bagikan ke")
 - Privasi: CSP mengunci WebView agar tidak menghubungi server mana pun; data tidak dicadangkan ke cloud
@@ -82,3 +93,5 @@ Dasar: konverter milik pengguna `BUPH_Flipbook_Converter.html` (portrait, balik 
   mati secara bawaan).
 - Ditunda: daftar isi flipbook dari bookmark PDF; flipbook dari beberapa berkas sekaligus.
 - Disetujui: pratinjau perkiraan ukuran sebelum disimpan (mis. "Perkiraan ukuran: 6,2 MB (Seimbang)"), bisa ganti ke Hemat.
+
+Perbaikan 17 Des 2026: halaman PDF dengan /Rotate (90/180/270) — lapisan teks kini ikut diputar (`style.css`, `.textLayer[data-main-rotation]`), sehingga pilih teks, stabilo, dan sorotan pencarian tepat di tempatnya.

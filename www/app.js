@@ -83,8 +83,8 @@
   let dbP = null;
   function db() {
     return dbP || (dbP = new Promise((res, rej) => {
-      const q = indexedDB.open('bacapdf', 1);
-      q.onupgradeneeded = () => { const d = q.result; d.createObjectStore('meta', { keyPath: 'id' }); d.createObjectStore('blob'); };
+      const q = indexedDB.open('bacapdf', 2);
+      q.onupgradeneeded = () => { const d = q.result; if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', { keyPath: 'id' }); if (!d.objectStoreNames.contains('blob')) d.createObjectStore('blob'); if (!d.objectStoreNames.contains('text')) d.createObjectStore('text', { keyPath: 'id' }); };
       q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
     }));
   }
@@ -96,7 +96,7 @@
   const putMeta = m => tx('meta', 'readwrite', s => s.put(m));
   const getMeta = id => tx('meta', 'readonly', s => s.get(id));
   const getBlob = id => tx('blob', 'readonly', s => s.get(id));
-  async function removeFile(id) { await tx('meta', 'readwrite', s => s.delete(id)); await tx('blob', 'readwrite', s => s.delete(id)); }
+  async function removeFile(id) { await tx('meta', 'readwrite', s => s.delete(id)); await tx('blob', 'readwrite', s => s.delete(id)); try { await tx('text', 'readwrite', s => s.delete(id)); } catch (e) {} }
   async function prune(keep) {
     const list = (await allMeta()).sort((a, b) => b.opened - a.opened); let bytes = 0;
     for (let i = 0; i < list.length; i++) { bytes += list[i].size || 0; if (list[i].id !== keep && (i >= MAX_FILES || bytes > MAX_BYTES)) await removeFile(list[i].id); }
@@ -165,12 +165,18 @@
 
   /* ---------- Membuka berkas ---------- */
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  async function sameBytes(a, b) {
+    if (a.size !== b.size) return false; const CH = 1 << 20;
+    for (let o = 0; o < a.size; o += CH) { const x = new Uint8Array(await a.slice(o, o + CH).arrayBuffer()), y = new Uint8Array(await b.slice(o, o + CH).arrayBuffer()); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false; }
+    return true;
+  }
   async function addAndOpen(file) {
     try {
       busy(true, 'Menyiapkan…');
       const ext = await sniff(file, file.name, file.type);
       let name = file.name || 'dokumen'; if (!extOf(name) && ext) name += '.' + ext;
-      const existing = (await allMeta()).find(m => m.name === name && m.size === file.size);
+      let existing = null; // berkas yang sama persis (nama, ukuran, dan isi) tidak disalin dua kali
+      for (const m of (await allMeta()).filter(m => m.name === name && m.size === file.size)) { const b = await getBlob(m.id); if (b && await sameBytes(b, file)) { existing = m; break; } }
       let id;
       if (existing) { id = existing.id; existing.opened = Date.now(); await putMeta(existing); }
       else {
@@ -185,18 +191,18 @@
       busy(false); await openDoc(id);
     } catch (e) { busy(false); console.error(e); toast('Gagal membuka: ' + (e.message || e), 4000); }
   }
-  async function openDoc(id) {
+  async function openDoc(id, jump) {
     const m = await getMeta(id), blob = m && await getBlob(id);
     if (!m || !blob) { toast('Berkas tidak ditemukan'); renderRecent(); return; }
     m.opened = Date.now(); putMeta(m);
-    return openData(m, blob, false);
+    return openData(m, blob, false, jump);
   }
 
   /* ---------- Penampil ---------- */
   let cur = null; // { meta, viewer, temp }
   const vBody = $('#vBody');
   let night = false; try { night = localStorage.getItem('bacapdf.night') === '1'; } catch (e) {}
-  async function openData(m, blob, temp) {
+  async function openData(m, blob, temp, jump) {
     closeViewer(true);
     $('#home').hidden = true; $('#viewer').hidden = false; $('#vName').textContent = m.name;
     $('#vSub').textContent = fmtSize(m.size); vBody.innerHTML = ''; vBody.scrollTop = 0; vBody.classList.toggle('night', night);
@@ -210,7 +216,8 @@
       const v = await V(vBody, blob, m);
       if (!cur || cur.meta !== m) { v.destroy && v.destroy(); return; }
       cur.viewer = v;
-      if (m.pos && v.restore) setTimeout(() => v.restore(m.pos), 60);
+      if (m.pos && v.restore && !jump) setTimeout(() => v.restore(m.pos), 60);
+      if (jump) setTimeout(() => applyJump(jump), 250);
       if (v.sub) $('#vSub').textContent = fmtSize(m.size) + ' · ' + v.sub;
     } catch (e) {
       console.error(e);
@@ -275,7 +282,7 @@
   };
   function pdfToolsForCurrent() {
     if (!cur || !window.Tools) return; const m = cur.meta;
-    const items = [['sign', 'sign', 'Tanda tangan'], ['numbers', 'numbers', 'Nomor halaman'], ['pages', 'pages', 'Atur halaman (ambil, hapus, putar, urutkan)'], ['compress', 'compress', 'Kecilkan ukuran'], ['merge', 'merge', 'Gabung dengan PDF lain'], ['flip', 'book', 'Buat flipbook']];
+    const items = [['sign', 'sign', 'Tanda tangan'], ['numbers', 'numbers', 'Nomor halaman'], ['pages', 'pages', 'Atur halaman (ambil, hapus, putar, urutkan)'], ['compress', 'compress', 'Kecilkan ukuran'], ['merge', 'merge', 'Gabung dengan PDF lain'], ['form', 'list', 'Isi formulir'], ['write', 'text', 'Tulis di halaman (teks, centang)'], ['toimg', 'image', 'PDF ke gambar (JPG)'], ['totxt', 'text', 'Ekstrak teks (.txt)'], ['flip', 'book', 'Buat flipbook']];
     const b = openSheet('Alat PDF', items.map(([k, i, t]) => '<button class="menu-i" data-k="' + k + '"><span class="ic" data-ic="' + i + '"></span><span>' + escH(t) + '</span></button>').join(''));
     b.onclick = e => { const k = (e.target.closest('[data-k]') || {}).dataset; if (!k) return; closeSheet(); const key = k.k; closeViewer(); Tools.forCurrent(key, m); };
   }
@@ -298,16 +305,24 @@
   $('#fQ').oninput = () => { clearTimeout(findT); findT = setTimeout(runFind, 350); };
   $('#fQ').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (find.q === $('#fQ').value.trim() && find.total) step(e.shiftKey ? -1 : 1); else { clearTimeout(findT); runFind(); } $('#fQ').blur(); } };
   $('#fNext').onclick = () => step(1); $('#fPrev').onclick = () => step(-1);
-  async function runFind() {
+  // Dari "Cari di semua dokumen": buka pencarian di dokumen dengan kata itu dan loncat ke kecocokan yang diketuk
+  async function applyJump(j) {
+    const v = cur && cur.viewer; if (!v || !j) return;
+    if (j.page && v.gotoPage) v.gotoPage(j.page);
+    if (j.q && v.search) { $('#vFind').onclick(); $('#fQ').value = j.q; await runFind(j); }
+  }
+  async function runFind(jump) {
     const v = cur && cur.viewer, q = $('#fQ').value.trim(); if (!v || !v.search) return;
     const seq = ++find.seq; find.q = q;
     if (!q) { v.clearSearch(); find.total = 0; $('#fCount').textContent = ''; return; }
     $('#fCount').textContent = '…';
     const total = await v.search(q, (done, all) => { if (seq === find.seq) $('#fCount').textContent = Math.round(done / all * 100) + '%'; });
     if (seq !== find.seq) return;
-    find.total = total; find.i = total ? 0 : -1;
-    $('#fCount').textContent = total ? '1/' + total : '0';
-    if (total) v.show(0); else toast('Tidak ditemukan: "' + q + '"');
+    let k0 = 0;
+    if (total && jump) { if (jump.page && v.firstHitOnPage) { const x = v.firstHitOnPage(jump.page - 1); if (x >= 0) k0 = x; } else if (jump.ord != null && jump.total === total && jump.ord < total) k0 = jump.ord; }
+    find.total = total; find.i = total ? k0 : -1;
+    $('#fCount').textContent = total ? (k0 + 1) + '/' + total : '0';
+    if (total) v.show(k0); else toast('Tidak ditemukan: "' + q + '"');
   }
   function step(d) {
     const v = cur && cur.viewer; if (!v || !find.total) return;
@@ -508,6 +523,7 @@
         if (!go()) { els[i].scrollIntoView({ block: 'start' }); let n = 0; const t = setInterval(() => { if (go() || ++n > 40) clearInterval(t); }, 100); }
         badge((i + 1) + ' / ' + N);
       },
+      firstHitOnPage(p) { return search.hits.indexOf(p); },
       clearSearch() { search = { q: '', hits: [], perPage: new Map(), curI: -1 }; state.forEach(s => s.text && clearMarks(s.text)); },
       toc: [], gotoToc: async t => { try { let dest = t.dest; if (typeof dest === 'string') dest = await doc.getDestination(dest); if (!dest) return; const idx = await doc.getPageIndex(dest[0]); v.gotoPage(idx + 1); } catch (e) {} },
       info: [],
@@ -627,7 +643,8 @@
           ['reflow', 'text', reflowOn ? 'Tampilan halaman (asli)' : 'Mode baca teks', () => setReflow(!reflowOn), reflowOn ? '' : 'Teks mengikuti lebar layar, huruf bisa diperbesar'],
           ['bm', 'bookmark', bm ? 'Hapus penanda halaman ini' : 'Tandai halaman ini', toggleBookmark],
           ['marks', 'list', 'Penanda & stabilo' + (marks.pages.length + marks.hl.length ? ' (' + (marks.pages.length + marks.hl.length) + ')' : ''), marksSheet],
-          ['ptools', 'tools', 'Alat PDF untuk dokumen ini', pdfToolsForCurrent, 'Tanda tangan, nomor halaman, atur halaman, kecilkan, gabung']
+          ...(marks.hl.length ? [['hlsave', 'bookmark', 'Simpan PDF dengan stabilo', () => { const m = cur.meta; closeViewer(); Tools.forCurrent('hlsave', m); }, 'Stabilo ikut tertulis di PDF baru']] : []),
+          ['ptools', 'tools', 'Alat PDF untuk dokumen ini', pdfToolsForCurrent, 'Tanda tangan, nomor halaman, atur halaman, kecilkan, gabung, ke JPG, ekstrak teks']
         ];
       }
     });
@@ -850,6 +867,6 @@
   document.addEventListener('dragover', e => e.preventDefault());
   document.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) addAndOpen(f); });
   // Dipakai tools.js (Pindai & Alat PDF)
-  window.BP = { fixOfficeImages, kindOf, extOf, $, escH, toast, busy, openSheet, closeSheet, ask, loadScript, loadPdfjs, allMeta, getMeta, getBlob, addAndOpen, fmtSize, paintIcons, IC, renderRecent, get cur() { return cur; } };
+  window.BP = { tx, groupOf, openJump: openDoc, fixOfficeImages, kindOf, extOf, $, escH, toast, busy, openSheet, closeSheet, ask, loadScript, loadPdfjs, allMeta, getMeta, getBlob, addAndOpen, fmtSize, paintIcons, IC, renderRecent, get cur() { return cur; } };
   if (location.hostname === 'localhost' && !Native.isNative) window.__TD = { addAndOpen, openDoc, allMeta, get cur() { return cur; } };
 })();
