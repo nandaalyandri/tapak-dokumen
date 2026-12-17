@@ -95,3 +95,12 @@ Dasar: konverter milik pengguna `BUPH_Flipbook_Converter.html` (portrait, balik 
 - Disetujui: pratinjau perkiraan ukuran sebelum disimpan (mis. "Perkiraan ukuran: 6,2 MB (Seimbang)"), bisa ganti ke Hemat.
 
 Perbaikan 17 Des 2026: halaman PDF dengan /Rotate (90/180/270) — lapisan teks kini ikut diputar (`style.css`, `.textLayer[data-main-rotation]`), sehingga pilih teks, stabilo, dan sorotan pencarian tepat di tempatnya.
+
+## Rilis (diperbarui 18 Des 2026)
+Riwayat versi (kode versi = nomor run CI):
+- 1.0.2–1.0.5: APK uji (28 Nov–29 Nov 2026), tanda tangan debug.
+- **1.0.6 (17 Des 2026, run 6, commit 1bd040c)**: Pindai cepat, PDF ke JPG, ekstrak teks, stabilo ke PDF, isi formulir, tulis di halaman,
+  cari di semua dokumen, perbaikan halaman berputar. APK debug SUDAH DIUJI di HP pengguna ("hasilnya bagus").
+  AAB `BacaPDF-1.0.6.aab` ditandatangani dengan kunci unggah (alias `tapakdokumen`, SHA-256 85:DD:60:0C:…:FE:54:45), disimpan di `01_APK`.
+
+Langkah rilis berikutnya: lihat `RILIS.md`.

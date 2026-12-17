@@ -14,7 +14,9 @@ BacaPDF adalah pembaca dokumen yang ringan untuk membuka lampiran kerja sehari-h
 • Pilih dan salin teks, daftar isi (bookmark), lompat ke halaman
 • Membuka PDF berkata sandi
 • Mode baca teks: teks mengikuti lebar layar, huruf bisa diperbesar, tanpa geser kiri-kanan
-• Tandai halaman penting dan stabilo kalimat (berkas asli tidak diubah)
+• Tandai halaman penting dan stabilo kalimat; stabilo bisa disimpan ke PDF baru
+• Isi formulir PDF, tulis teks, tanggal, centang, atau silang di halaman mana pun
+• Ubah PDF jadi gambar JPG, atau ambil teksnya jadi berkas .txt
 
 📝 Word
 • DOCX lengkap dengan tabel, gambar, header dan footer
@@ -32,7 +34,8 @@ BacaPDF adalah pembaca dokumen yang ringan untuk membuka lampiran kerja sehari-h
 📷 Pindai dokumen
 • Foto kertas, tepi dikenali otomatis dan diluruskan
 • Filter Dokumen, Abu-abu, Hitam-putih; bayangan dihilangkan
-• Beberapa halaman sekaligus, simpan jadi PDF
+• Kamera beruntun: foto halaman demi halaman tanpa kembali ke menu
+• Pratinjau hasil sebelum disimpan; beberapa halaman jadi satu PDF
 
 🧰 Alat PDF
 • Gabung beberapa PDF jadi satu
@@ -42,6 +45,7 @@ BacaPDF adalah pembaca dokumen yang ringan untuk membuka lampiran kerja sehari-h
 • Gambar dari galeri jadi PDF
 
 ⚡ Praktis
+• Cari kata di isi semua dokumen yang tersimpan (PDF, Word, Excel, PowerPoint), ketuk hasil untuk loncat ke tempatnya
 • Buka langsung lampiran dari WhatsApp, Gmail, atau File Manager lewat "Buka dengan"
 • Daftar dokumen terakhir dibuka, lengkap dengan posisi baca terakhir
 • Mode malam untuk membaca di tempat gelap
@@ -69,3 +73,9 @@ Catatan: format PowerPoint lama (.ppt) belum didukung; simpan ulang sebagai .ppt
 - Target usia: 18+ (atau 13+), bukan untuk anak
 - Akses aplikasi: semua fitur tersedia tanpa login
 - Aplikasi berita/kesehatan/keuangan/pemerintah: **Bukan**
+
+## Catatan rilis (Yang baru) — versi 1.0.6 (≤500 karakter)
+Baru: Cari kata di isi semua dokumen. Isi formulir PDF dan tulis teks/centang di halaman. PDF ke gambar JPG dan ekstrak teks ke .txt. Stabilo bisa disimpan ke PDF baru. Pindai lebih cepat: kamera beruntun dan pratinjau hasil. Perbaikan: teks, stabilo, dan pencarian pada halaman PDF yang berputar kini tepat.
+
+## Data safety — tidak berubah di 1.0.6
+Teks dokumen untuk pencarian (indeks) disimpan di penyimpanan internal aplikasi, di HP saja, tidak dikirim ke mana pun; terhapus bersama dokumennya.

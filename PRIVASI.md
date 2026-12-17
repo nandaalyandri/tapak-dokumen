@@ -10,7 +10,7 @@ BacaPDF **tidak mengumpulkan, mengirim, atau membagikan data apa pun**. Aplikasi
 
 ## Dokumen yang Anda buka
 
-Dokumen yang Anda buka (PDF, Word, Excel, PowerPoint, teks) dibaca langsung di HP. Agar bisa dibuka lagi dari daftar "Terakhir dibuka", salinan dokumen disimpan di penyimpanan internal aplikasi di HP Anda. Salinan ini tidak ikut dicadangkan ke cloud. Salinan ini dapat Anda hapus kapan saja melalui menu berkas ("Hapus dari daftar"), atau seluruhnya dengan menghapus data aplikasi atau mencopot aplikasi. Berkas asli Anda tidak diubah atau dihapus.
+Dokumen yang Anda buka (PDF, Word, Excel, PowerPoint, teks) dibaca langsung di HP. Agar bisa dibuka lagi dari daftar "Terakhir dibuka", salinan dokumen disimpan di penyimpanan internal aplikasi di HP Anda. Untuk fitur "Cari di isi semua dokumen", teks dari dokumen itu juga disimpan sebagai indeks pencarian di penyimpanan internal aplikasi yang sama, di HP saja; indeks terhapus bersama dokumennya. Salinan dan indeks ini tidak ikut dicadangkan ke cloud. Salinan ini dapat Anda hapus kapan saja melalui menu berkas ("Hapus dari daftar"), atau seluruhnya dengan menghapus data aplikasi atau mencopot aplikasi. Berkas asli Anda tidak diubah atau dihapus.
 
 
 ## Izin
