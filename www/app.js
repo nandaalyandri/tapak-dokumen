@@ -49,8 +49,17 @@
   function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms || 2600); }
   function busy(on, text) { $('#busy').hidden = !on; if (text) $('#busyT').textContent = text; }
   let sheetClose = null;
+  // Fitur yang kelak menjadi Pro. Selama masa perkenalan semuanya tetap terbuka; ini hanya label.
+  const PRO_KEYS = ['form', 'write', 'toimg', 'totxt', 'hlsave', 'compress', 'pages', 'flip'];
+  function tagPro(box) {
+    box.querySelectorAll('.menu-i[data-k]').forEach(b => {
+      if (!PRO_KEYS.includes(b.dataset.k)) return;
+      const t = b.querySelector('span:not(.ic)'); if (!t) return; const sm = t.querySelector('small'), tag = '<em class="pro">PRO</em>';
+      if (sm) sm.insertAdjacentHTML('beforebegin', tag); else t.insertAdjacentHTML('beforeend', tag);
+    });
+  }
   function openSheet(title, html, onClose) {
-    $('#sheetT').textContent = title; $('#sheetB').innerHTML = html; paintIcons($('#sheetB'));
+    $('#sheetT').textContent = title; $('#sheetB').innerHTML = html; paintIcons($('#sheetB')); tagPro($('#sheetB'));
     $('#sheet').hidden = false; $('#scrim').hidden = false; sheetClose = onClose || null;
     return $('#sheetB');
   }
@@ -157,7 +166,8 @@
   $('#filePick').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) addAndOpen(f); };
   $('#btnAbout').onclick = async () => {
     const info = await Native.appInfo();
-    openSheet('Tentang BacaPDF', '<p class="about-p"><b>Versi ' + escH(info ? info.version : APP_VERSION) + '</b><br>Pembaca PDF, Word, Excel, dan PowerPoint yang ringan, gratis, dan tanpa iklan.</p>' +
+    openSheet('Tentang BacaPDF', '<p class="about-p"><b>Versi ' + escH(info ? info.version : APP_VERSION) + '</b><br>Pembaca PDF, Word, Excel, dan PowerPoint yang ringan dan tanpa iklan.</p>' +
+      '<p class="about-p"><b>Masa perkenalan:</b> fitur bertanda <em class="pro">PRO</em> gratis digunakan untuk sementara. Kelak fitur itu menjadi berbayar (sekali bayar) lewat pembaruan; membaca dokumen tetap gratis.</p>' +
       '<p class="about-p"><b>Privasi:</b> bekerja sepenuhnya offline dan dikunci agar tidak menghubungi server mana pun. Dokumen hanya dibaca dan disimpan di HP Anda, tanpa iklan, analitik, atau akun.</p>' +
       '<p class="about-p"><b>Format:</b> PDF · DOCX · DOC (teks) · XLSX · XLS · ODS · CSV · PPTX · TXT</p>' +
       '<a class="link" href="privasi.html">Kebijakan privasi</a><a class="link" href="lisensi.html">Lisensi sumber terbuka</a>');

@@ -293,3 +293,8 @@ section.docx tr { text-align: start !important; }
 .ds-hit mark { background: #ffe44d; color: #000; border-radius: 2px; padding: 0 1px; }
 .ds-l { flex: none; font-size: 11.5px; color: var(--acc); font-weight: 700; padding-top: 2px; min-width: 52px; }
 .ds-more { padding: 7px 12px; border-top: 1px solid var(--line); color: var(--mute); font-size: 12.5px; }
+
+/* Label Pro (masa perkenalan) */
+.pro { display: inline-block; margin: 0 6px; padding: 0 5px; border: 1px solid currentColor; border-radius: 5px; color: var(--acc); font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .04em; line-height: 15px; vertical-align: 1px; }
+.pro-note { margin: 10px 2px 0; color: var(--mute); font-size: 12.5px; }
+.pro-note .pro { margin: 0 2px; }

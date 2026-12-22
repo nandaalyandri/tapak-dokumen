@@ -26,3 +26,8 @@
 
 ## Belum dikerjakan / ide
 - Ubah Doc/Xls/Ppt ke PDF (perkiraan lewat cetak Android), OCR untuk PDF hasil pindai, lup untuk menggeser sudut Pindai, Web Worker untuk pemrosesan Pindai.
+
+## Gratis + Pro (rencana)
+- Versi peluncuran: semua fitur terbuka, label PRO + keterangan masa perkenalan. Tanpa tanggal kedaluwarsa.
+- Aplikasi tetap "gratis" di Play (aplikasi gratis tidak bisa diubah jadi berbayar); Pro lewat produk dalam aplikasi sekali beli.
+- Sebelum menjual: akun penjual (nama & alamat bisa tampil publik), jadikan repo privat dan pindahkan PRIVASI.md ke halaman publik lain (URL di Play ikut diganti), cek tarif Play Indonesia.

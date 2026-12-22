@@ -104,3 +104,8 @@ Riwayat versi (kode versi = nomor run CI):
   AAB `BacaPDF-1.0.6.aab` ditandatangani dengan kunci unggah (alias `tapakdokumen`, SHA-256 85:DD:60:0C:…:FE:54:45), disimpan di `01_APK`.
 
 Langkah rilis berikutnya: lihat `RILIS.md`.
+
+Masa perkenalan (22 Des 2026): label **PRO** pada Cari di semua dokumen, Isi formulir, Tulis di halaman, Atur halaman, Kecilkan,
+PDF ke JPG, Ekstrak teks, Simpan stabilo, Flipbook (`PRO_KEYS` di `app.js`; hanya label, belum ada penguncian). Keterangan di beranda dan Tentang.
+Rencana ±3 bulan setelah rilis: pembaruan dengan Google Play Billing (sekali bayar, usulan Rp39.000); usulan: pemasang awal tetap Pro
+(cek `firstInstallTime`), belum diputuskan.

@@ -6,7 +6,7 @@
 Baca, pindai & olah PDF, Word, Excel, PPT. Offline, ringan, tanpa iklan.
 
 **Deskripsi lengkap:**
-BacaPDF adalah pembaca dokumen yang ringan untuk membuka lampiran kerja sehari-hari: surat, SK, laporan, tabel, dan bahan paparan. Gratis, tanpa iklan, dan bekerja sepenuhnya offline.
+BacaPDF adalah pembaca dokumen yang ringan untuk membuka lampiran kerja sehari-hari: surat, SK, laporan, tabel, dan bahan paparan. Tanpa iklan dan bekerja sepenuhnya offline. Selama masa perkenalan semua fitur gratis; kelak sebagian fitur (bertanda PRO) menjadi berbayar sekali bayar, sedangkan membaca dokumen tetap gratis.
 
 📄 PDF
 • Tampilan tajam, perbesar dengan dua jari atau ketuk dua kali
@@ -74,7 +74,8 @@ Catatan: format PowerPoint lama (.ppt) belum didukung; simpan ulang sebagai .ppt
 - Akses aplikasi: semua fitur tersedia tanpa login
 - Aplikasi berita/kesehatan/keuangan/pemerintah: **Bukan**
 
-## Catatan rilis (Yang baru) — versi 1.0.6 (≤500 karakter)
+## Catatan rilis (Yang baru) — rilis perkenalan (≤500 karakter)
+Semua fitur gratis selama masa perkenalan; fitur bertanda PRO kelak berbayar sekali bayar.
 Baru: Cari kata di isi semua dokumen. Isi formulir PDF dan tulis teks/centang di halaman. PDF ke gambar JPG dan ekstrak teks ke .txt. Stabilo bisa disimpan ke PDF baru. Pindai lebih cepat: kamera beruntun dan pratinjau hasil. Perbaikan: teks, stabilo, dan pencarian pada halaman PDF yang berputar kini tepat.
 
 ## Data safety — tidak berubah di 1.0.6
